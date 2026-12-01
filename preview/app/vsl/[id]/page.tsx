@@ -14,7 +14,7 @@ export default async function VslOfferPage({ params }: { params: Promise<{ id: s
     return (
       <main className="page">
         <a href="/" className="back-link">
-          ← Назад
+          ← Back
         </a>
         <div className="empty-state">Couldn&apos;t load VSL offers: {result.error}</div>
       </main>
@@ -37,14 +37,14 @@ export default async function VslOfferPage({ params }: { params: Promise<{ id: s
       name: checkout.label,
       href: checkout.finalUrl,
       kindLabel: "Checkout",
-      hint: "Форма чекаута, снятая с VSL партнёра. На нашем VSL она скрыта, пока ролик не дойдёт до времени выше.",
+      hint: "The checkout form taken from the partner VSL. On our VSL it stays hidden until the video reaches the time above.",
     },
     {
       id: "partner",
       name: "Partner VSL",
       href: checkout.sourceVslUrl,
       kindLabel: "Partner VSL",
-      hint: "Оригинальный VSL партнёра. С этой страницы взята форма чекаута.",
+      hint: "The partner's original VSL. The checkout form was copied from this page.",
     },
     ...(ours
       ? [
@@ -53,7 +53,7 @@ export default async function VslOfferPage({ params }: { params: Promise<{ id: s
             name: ours.name,
             href: `${origin}${ours.url}`,
             kindLabel: "Our VSL",
-            hint: "Наш VSL на нашем домене. К этому чекауту относится только он, не весь каталог прелендеров.",
+            hint: "Our VSL on our domain. This checkout uses only this land, not the whole prelander catalog.",
           },
         ]
       : []),

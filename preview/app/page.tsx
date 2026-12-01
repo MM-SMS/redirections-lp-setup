@@ -52,8 +52,8 @@ export default async function HomePage() {
           <div className="title-row">
             <h1 className="page-title">Offers</h1>
             <Hint
-              label="Как устроен список"
-              text="Обычный оффер — это его прелендеры и партнёрские ссылки. VSL checkout — отдельный тип: только наш VSL, VSL партнёра и форма чекаута с того VSL. Остальные прелендеры к нему не относятся. Поиск ищет по имени и id. Карточки, список и таблица — одни и те же записи."
+              label="How this list works"
+              text="A regular offer is its prelanders and affiliate links. A VSL checkout is separate: only our VSL, the partner VSL, and the checkout form from that VSL. Other prelanders are not part of it. Search matches name and id. Cards, list, and table show the same records."
             />
           </div>
           <p className="page-subtitle">Campaign offers and VSL checkouts. Search by name, then open one to preview it.</p>

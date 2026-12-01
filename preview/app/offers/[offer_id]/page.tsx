@@ -14,7 +14,7 @@ export default async function OfferPage({ params }: { params: Promise<{ offer_id
     return (
       <main className="page">
         <a href="/" className="back-link">
-          ← Назад
+          ← Back
         </a>
         <div className="empty-state">Couldn&apos;t load offers: {result.error}</div>
       </main>
@@ -34,7 +34,7 @@ export default async function OfferPage({ params }: { params: Promise<{ offer_id
       name: prelander.name,
       href: `${origin}/lp/${prelander.id}/index.html`,
       kindLabel: "Prelander",
-      hint: "Прелендер на нашем домене. Справа открывается сама страница.",
+      hint: "A prelander on our domain. The page itself opens on the right.",
     })),
     ...offer.affiliate_links.items.map((link, index) => ({
       id: `link:${index}:${link.code}`,
@@ -42,7 +42,7 @@ export default async function OfferPage({ params }: { params: Promise<{ offer_id
       href: link.url,
       kindLabel: "Affiliate link",
       note: link.code,
-      hint: "Партнёрская ссылка. Превью показывает её в этом окне, Open открывает адрес как есть.",
+      hint: "An affiliate link. Preview shows it in this window. Open follows the real address.",
     })),
   ]
   const emptyNotes = [

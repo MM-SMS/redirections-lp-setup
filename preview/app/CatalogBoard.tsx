@@ -26,8 +26,8 @@ function compare(a: CatalogItem, b: CatalogItem, key: SortKey): number {
 function KindChip({ item }: { item: CatalogItem }) {
   const title =
     item.kind === "vsl"
-      ? "vsl_checkout_partner: наш VSL, VSL партнёра и одна форма чекаута"
-      : "Обычный оффер из CampaignsMng"
+      ? "vsl_checkout_partner: our VSL, the partner VSL, and one checkout form"
+      : "A regular offer from CampaignsMng"
   return (
     <span className={item.kind === "vsl" ? "mark-badge" : "tag"} title={title}>
       {item.kindLabel}
@@ -86,20 +86,20 @@ export function CatalogBoard({
           value={query}
           placeholder="Search by name"
           aria-label="Search by name"
-          title="Ищет по имени и id"
+          title="Search by name or id"
           onChange={(event) => setQuery(event.target.value)}
         />
         <div className="filter-row" role="group" aria-label="Type">
-          <FilterButton active={kind === "all"} onClick={() => setKind("all")} label="All" count={searched.length} title="Обычные офферы и VSL checkout вместе" />
-          <FilterButton active={kind === "offer"} onClick={() => setKind("offer")} label="Offers" count={offerCount} title="Офферы из CampaignsMng: их прелендеры и партнёрские ссылки" />
-          <FilterButton active={kind === "vsl"} onClick={() => setKind("vsl")} label="VSL checkout" count={vslCount} title="Только наш VSL, VSL партнёра и форма чекаута. Не все прелендеры" />
+          <FilterButton active={kind === "all"} onClick={() => setKind("all")} label="All" count={searched.length} title="Regular offers and VSL checkouts together" />
+          <FilterButton active={kind === "offer"} onClick={() => setKind("offer")} label="Offers" count={offerCount} title="CampaignsMng offers, with their prelanders and affiliate links" />
+          <FilterButton active={kind === "vsl"} onClick={() => setKind("vsl")} label="VSL checkout" count={vslCount} title="Our VSL, the partner VSL, and the checkout form. Not every prelander" />
         </div>
         <label className="board-sort">
           <span className="board-sort-label">Sort</span>
           <select
             className="tool-select"
             aria-label="Sort"
-            title="Сортировка по имени, типу, числу прелендеров или ссылок"
+            title="Sort by name, type, prelander count, or link count"
             value={sortKey}
             onChange={(event) => chooseSort(event.target.value as SortKey)}
           >
@@ -109,14 +109,14 @@ export function CatalogBoard({
               </option>
             ))}
           </select>
-          <button type="button" className="dir-btn" title="Переключить направление сортировки" onClick={() => setDirection((current) => (current === "asc" ? "desc" : "asc"))}>
+          <button type="button" className="dir-btn" title="Reverse the sort" onClick={() => setDirection((current) => (current === "asc" ? "desc" : "asc"))}>
             {direction === "asc" ? "Ascending" : "Descending"}
           </button>
         </label>
         <div className="view-switch" role="group" aria-label="View">
-          <ViewButton active={view === "cards"} onClick={() => setView("cards")} label="Cards" title="Плитки" />
-          <ViewButton active={view === "list"} onClick={() => setView("list")} label="List" title="Список" />
-          <ViewButton active={view === "table"} onClick={() => setView("table")} label="Table" title="Таблица" />
+          <ViewButton active={view === "cards"} onClick={() => setView("cards")} label="Cards" title="Cards" />
+          <ViewButton active={view === "list"} onClick={() => setView("list")} label="List" title="List" />
+          <ViewButton active={view === "table"} onClick={() => setView("table")} label="Table" title="Table" />
         </div>
         <span className="count-badge">
           {visible.length === items.length ? `${items.length} total` : `${visible.length} of ${items.length}`}
@@ -142,10 +142,10 @@ export function CatalogBoard({
                 <span className="item-meta">{item.id}</span>
                 <div className="offer-counts">
                   <KindChip item={item} />
-                  <span className="tag" title={item.kind === "vsl" ? "Наш VSL этого чекаута. Остальные прелендеры не считаются" : "Прелендеры этого оффера"}>
+                  <span className="tag" title={item.kind === "vsl" ? "Our VSL for this checkout. Other prelanders are not counted" : "Prelanders on this offer"}>
                     {item.prelanders} prelanders
                   </span>
-                  <span className="tag" title={item.kind === "vsl" ? "VSL партнёра и форма чекаута" : "Партнёрские ссылки"}>
+                  <span className="tag" title={item.kind === "vsl" ? "The partner VSL and the checkout form" : "Affiliate links"}>
                     {item.links} links
                   </span>
                 </div>
@@ -162,10 +162,10 @@ export function CatalogBoard({
                 <span className="catalog-id">{item.id}</span>
               </span>
               <KindChip item={item} />
-              <span className="catalog-count num" title={item.kind === "vsl" ? "Наш VSL этого чекаута" : "Прелендеры этого оффера"}>
+              <span className="catalog-count num" title={item.kind === "vsl" ? "Our VSL for this checkout" : "Prelanders on this offer"}>
                 {item.prelanders} prelanders
               </span>
-              <span className="catalog-count num" title={item.kind === "vsl" ? "VSL партнёра и форма чекаута" : "Партнёрские ссылки"}>
+              <span className="catalog-count num" title={item.kind === "vsl" ? "The partner VSL and the checkout form" : "Affiliate links"}>
                 {item.links} links
               </span>
             </a>

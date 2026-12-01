@@ -16,7 +16,7 @@ export default function CopyButton({ value }: { value: string }) {
   }
 
   return (
-    <button type="button" className="copy-btn" title="Скопировать адрес" onClick={handleCopy}>
+    <button type="button" className="copy-btn" title="Copy this address" onClick={handleCopy}>
       {copied ? "Copied" : "Copy"}
     </button>
   )

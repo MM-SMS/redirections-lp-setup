@@ -58,8 +58,8 @@ export function RecordBoard({
 
   return (
     <>
-      <a href="/" className="back-link" title="Вернуться к списку офферов">
-        ← Назад
+      <a href="/" className="back-link" title="Back to the offer list">
+        ← Back
       </a>
       <div className="page-header">
         <div className="item-card-top record-title">
@@ -70,8 +70,8 @@ export function RecordBoard({
             <div className="title-row">
               <h1 className="page-title">{title}</h1>
               <Hint
-                label="Как устроена страница"
-                text="Слева строки одного вида: тип, имя и адрес. Клик показывает страницу справа. Наши ленды открываются напрямую, партнёрские — в этом окне."
+                label="How this page works"
+                text="Each row has the same shape: type, name, and address. Click a row to open it on the right. Our pages load directly. Partner pages load in this window."
               />
             </div>
             <code className="record-id">{recordId}</code>
@@ -79,8 +79,8 @@ export function RecordBoard({
               <p className="page-subtitle summary-line">
                 <span>{summary}</span>
                 <Hint
-                  label="Когда появляется форма"
-                  text="Форма чекаута скрыта, пока ролик не доиграет до этого момента. Считается время видео, а не время, проведённое на странице."
+                  label="When the form appears"
+                  text="The checkout form stays hidden until the video reaches this point. The timer follows the video, not the time spent on the page."
                 />
               </p>
             )}
@@ -89,17 +89,17 @@ export function RecordBoard({
         <div className="record-badges">
           {mark && (
             <span className="mark-with-hint">
-              <span className="mark-badge" title="Оффер из нашего VSL, VSL партнёра и одной формы чекаута">
+              <span className="mark-badge" title="This offer is our VSL, the partner VSL, and one checkout form">
                 {mark}
               </span>
               <Hint
                 align="end"
-                label="Что значит пометка"
-                text="vsl_checkout_partner. К офферу относятся только наш VSL, оригинальный VSL партнёра и форма чекаута с него. Весь список прелендеров сюда не входит."
+                label="What this mark means"
+                text="vsl_checkout_partner. The offer is only our VSL, the partner VSL, and the checkout form taken from that VSL. The rest of the prelander catalog is not part of it."
               />
             </span>
           )}
-          <span className="count-badge" title="Число наших прелендеров и ссылок у этой записи">
+          <span className="count-badge" title="How many of our prelanders and links this record has">
             {stats}
           </span>
         </div>
@@ -113,10 +113,10 @@ export function RecordBoard({
               value={query}
               placeholder="Search by name"
               aria-label="Search by name"
-              title="Фильтр по имени"
+              title="Filter by name"
               onChange={(event) => setQuery(event.target.value)}
             />
-            <select className="tool-select" aria-label="Type" title="Оставить один тип строк" value={kind} onChange={(event) => setKind(event.target.value)}>
+            <select className="tool-select" aria-label="Type" title="Show one type of row" value={kind} onChange={(event) => setKind(event.target.value)}>
               <option value="all">All types</option>
               {kinds.map((item) => (
                 <option key={item} value={item}>
@@ -127,7 +127,7 @@ export function RecordBoard({
             <select
               className="tool-select"
               aria-label="Sort"
-              title="Порядок строк"
+              title="Row order"
               value={sort}
               onChange={(event) => setSort(event.target.value as LineSort)}
             >
@@ -162,7 +162,7 @@ export function RecordBoard({
                       </span>
                     </button>
                     <div className="line-actions">
-                      <a className="open-link" href={line.href} target="_blank" rel="noopener noreferrer" title="Открыть адрес в новой вкладке">
+                      <a className="open-link" href={line.href} target="_blank" rel="noopener noreferrer" title="Open this address in a new tab">
                         Open ↗
                       </a>
                       <CopyButton value={line.href} />
@@ -187,10 +187,10 @@ export function RecordBoard({
                 </span>
                 <Hint
                   align="end"
-                  label="Как устроено превью"
-                  text="Здесь открыта выбранная слева строка. Наши страницы грузятся напрямую. Страницы партнёра показываются без их скриптов, чтобы форма осталась в окне, а не ушла на сайт партнёра."
+                  label="How the preview works"
+                  text="This is the row selected on the left. Our pages load directly. Partner pages are shown without their scripts, so the form stays in this window."
                 />
-                <a className="open-link" href={selected.href} target="_blank" rel="noopener noreferrer" title="Открыть адрес в новой вкладке">
+                <a className="open-link" href={selected.href} target="_blank" rel="noopener noreferrer" title="Open this address in a new tab">
                   Open ↗
                 </a>
               </div>
