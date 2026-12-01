@@ -18,7 +18,7 @@ function frameTarget(href: string): FrameTarget {
   }
 }
 
-function PreviewFrame({ href, title }: { href: string; title: string }) {
+export function PreviewFrame({ href, title }: { href: string; title: string }) {
   const [target, setTarget] = useState<FrameTarget | null>(null)
 
   useEffect(() => {
