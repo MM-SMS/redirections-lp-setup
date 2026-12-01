@@ -5,6 +5,7 @@ import { fetchOffers } from "../../../lib/offersApi"
 import { AVATAR_COLORS, colorForKey } from "../../../lib/avatarColor"
 import { MonitorIcon, LinkIcon } from "../../../lib/icons"
 import CopyButton from "./CopyButton"
+import { PreviewButton } from "../../PreviewWindow"
 
 export const dynamic = "force-dynamic"
 
@@ -74,6 +75,7 @@ export default async function OfferPage({ params }: { params: Promise<{ offer_id
                     </div>
                     <span className="detail-url" title={openUrl}>{openUrl}</span>
                     <div className="detail-card-actions">
+                      <PreviewButton href={openUrl} title={p.name} />
                       <a className="open-link" style={{ color: PRELANDER_COLOR.fg }} href={openUrl} target="_blank" rel="noopener noreferrer">
                         Open ↗
                       </a>
@@ -105,6 +107,7 @@ export default async function OfferPage({ params }: { params: Promise<{ offer_id
                   </div>
                   <span className="detail-url" title={link.url}>{link.url}</span>
                   <div className="detail-card-actions">
+                    <PreviewButton href={link.url} title={link.name} />
                     <a className="open-link" style={{ color: AFFILIATE_COLOR.fg }} href={link.url} target="_blank" rel="noopener noreferrer">
                       Open ↗
                     </a>
