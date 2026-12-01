@@ -46,6 +46,19 @@ a {
   line-height: 1.6;
 }
 
+.summary-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: none;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .page-subtitle code {
   background: #eef0fa;
   color: #5b53c4;
@@ -142,12 +155,22 @@ a {
 }
 
 .back-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  margin-bottom: 16px;
+  padding: 0 14px;
   font-size: 13px;
   font-weight: 600;
-  color: #5b53c4;
+  color: #16213e;
   text-decoration: none;
-  margin-bottom: 24px;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+.back-link:hover {
+  background: #f5f6fb;
 }
 
 .section {
@@ -634,6 +657,10 @@ a {
   align-items: center;
 }
 
+.filter-row {
+  gap: 8px;
+}
+
 .filter-btn.is-active,
 .view-switch button.is-active,
 .sort-btn.is-active {
@@ -810,9 +837,66 @@ th.num .sort-btn {
 }
 
 .side-tools {
+  gap: 12px;
   margin: 0;
   padding: 12px;
   border-bottom: 1px solid #eceef5;
+}
+
+.mark-with-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hint {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.hint-btn {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  background: #fff;
+  color: #5f6368;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  cursor: help;
+}
+
+.hint-bubble {
+  display: none;
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 280px;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #16213e;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+}
+
+.hint-end .hint-bubble {
+  left: auto;
+  right: 0;
+}
+
+.hint:hover .hint-bubble,
+.hint:focus-within .hint-bubble {
+  display: block;
 }
 
 .side-tools .board-search {
@@ -884,10 +968,16 @@ th.num .sort-btn {
 .workspace-preview {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow: visible;
   background: #fff;
   border: 1px solid #eceef5;
   border-radius: 16px;
+}
+
+.workspace-preview .preview-frame,
+.workspace-preview .preview-loading {
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
 }
 
 .workspace-preview .preview-frame,

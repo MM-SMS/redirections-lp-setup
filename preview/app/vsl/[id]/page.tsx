@@ -14,7 +14,7 @@ export default async function VslOfferPage({ params }: { params: Promise<{ id: s
     return (
       <main className="page">
         <a href="/" className="back-link">
-          ← Back to offers
+          ← Назад
         </a>
         <div className="empty-state">Couldn&apos;t load VSL offers: {result.error}</div>
       </main>
@@ -28,26 +28,37 @@ export default async function VslOfferPage({ params }: { params: Promise<{ id: s
   const host = headerList.get("host") ?? ""
   const proto = headerList.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https")
   const origin = `${proto}://${host}`
+  const ours = checkout.prelanderId
+    ? result.catalog.prelanders.find((prelander) => prelander.id === checkout.prelanderId)
+    : undefined
   const lines: PreviewLine[] = [
     {
-      id: "final",
+      id: "checkout",
       name: checkout.label,
       href: checkout.finalUrl,
-      kindLabel: "Final link",
+      kindLabel: "Checkout",
+      hint: "Форма чекаута, снятая с VSL партнёра. На нашем VSL она скрыта, пока ролик не дойдёт до времени выше.",
     },
     {
       id: "partner",
       name: "Partner VSL",
       href: checkout.sourceVslUrl,
       kindLabel: "Partner VSL",
+      hint: "Оригинальный VSL партнёра. С этой страницы взята форма чекаута.",
     },
-    ...result.catalog.prelanders.map((prelander) => ({
-      id: prelander.id,
-      name: prelander.name,
-      href: `${origin}${prelander.url}`,
-      kindLabel: "Our VSL",
-    })),
+    ...(ours
+      ? [
+          {
+            id: ours.id,
+            name: ours.name,
+            href: `${origin}${ours.url}`,
+            kindLabel: "Our VSL",
+            hint: "Наш VSL на нашем домене. К этому чекауту относится только он, не весь каталог прелендеров.",
+          },
+        ]
+      : []),
   ]
+  const emptyNotes = ours ? [] : ["Our VSL is not set on this checkout."]
 
   return (
     <main className="page page-workspace">
@@ -55,9 +66,10 @@ export default async function VslOfferPage({ params }: { params: Promise<{ id: s
         title={checkout.label}
         recordId={checkout.id}
         mark={VSL_CHECKOUT_MARK}
-        stats={`${result.catalog.prelanders.length} prelanders · 1 link`}
+        stats={`${ours ? 1 : 0} prelanders · 2 links`}
         summary={`Appears at ${formatShowAfter(checkout.showAfterSeconds)} · ${checkout.showAfterSeconds}s of video`}
         lines={lines}
+        emptyNotes={emptyNotes}
       />
     </main>
   )

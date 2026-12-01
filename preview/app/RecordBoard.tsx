@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react"
 import { colorForKey } from "../lib/avatarColor"
 import type { PreviewLine } from "../lib/board"
+import { Hint } from "./Hint"
 import CopyButton from "./offers/[offer_id]/CopyButton"
 import { PreviewFrame } from "./PreviewWindow"
 
@@ -57,8 +58,8 @@ export function RecordBoard({
 
   return (
     <>
-      <a href="/" className="back-link">
-        ← Back to offers
+      <a href="/" className="back-link" title="Вернуться к списку офферов">
+        ← Назад
       </a>
       <div className="page-header">
         <div className="item-card-top record-title">
@@ -66,14 +67,41 @@ export function RecordBoard({
             {title.charAt(0).toUpperCase()}
           </span>
           <div className="record-heading">
-            <h1 className="page-title">{title}</h1>
+            <div className="title-row">
+              <h1 className="page-title">{title}</h1>
+              <Hint
+                label="Как устроена страница"
+                text="Слева строки одного вида: тип, имя и адрес. Клик показывает страницу справа. Наши ленды открываются напрямую, партнёрские — в этом окне."
+              />
+            </div>
             <code className="record-id">{recordId}</code>
-            {summary && <p className="page-subtitle">{summary}</p>}
+            {summary && (
+              <p className="page-subtitle summary-line">
+                <span>{summary}</span>
+                <Hint
+                  label="Когда появляется форма"
+                  text="Форма чекаута скрыта, пока ролик не доиграет до этого момента. Считается время видео, а не время, проведённое на странице."
+                />
+              </p>
+            )}
           </div>
         </div>
         <div className="record-badges">
-          {mark && <span className="mark-badge">{mark}</span>}
-          <span className="count-badge">{stats}</span>
+          {mark && (
+            <span className="mark-with-hint">
+              <span className="mark-badge" title="Оффер из нашего VSL, VSL партнёра и одной формы чекаута">
+                {mark}
+              </span>
+              <Hint
+                align="end"
+                label="Что значит пометка"
+                text="vsl_checkout_partner. К офферу относятся только наш VSL, оригинальный VSL партнёра и форма чекаута с него. Весь список прелендеров сюда не входит."
+              />
+            </span>
+          )}
+          <span className="count-badge" title="Число наших прелендеров и ссылок у этой записи">
+            {stats}
+          </span>
         </div>
       </div>
 
@@ -85,9 +113,10 @@ export function RecordBoard({
               value={query}
               placeholder="Search by name"
               aria-label="Search by name"
+              title="Фильтр по имени"
               onChange={(event) => setQuery(event.target.value)}
             />
-            <select className="tool-select" aria-label="Type" value={kind} onChange={(event) => setKind(event.target.value)}>
+            <select className="tool-select" aria-label="Type" title="Оставить один тип строк" value={kind} onChange={(event) => setKind(event.target.value)}>
               <option value="all">All types</option>
               {kinds.map((item) => (
                 <option key={item} value={item}>
@@ -98,6 +127,7 @@ export function RecordBoard({
             <select
               className="tool-select"
               aria-label="Sort"
+              title="Порядок строк"
               value={sort}
               onChange={(event) => setSort(event.target.value as LineSort)}
             >
@@ -121,8 +151,10 @@ export function RecordBoard({
                 const isSelected = selected?.id === line.id
                 return (
                   <li key={line.id} className={isSelected ? "line is-selected" : "line"}>
-                    <button type="button" className="line-main" onClick={() => setSelectedId(line.id)}>
-                      <span className="tag">{line.kindLabel}</span>
+                    <button type="button" className="line-main" title={line.hint} onClick={() => setSelectedId(line.id)}>
+                      <span className="tag" title={line.hint}>
+                        {line.kindLabel}
+                      </span>
                       <span className="line-name">{line.name}</span>
                       {line.note && <span className="tag">{line.note}</span>}
                       <span className="line-url" title={line.href}>
@@ -130,7 +162,7 @@ export function RecordBoard({
                       </span>
                     </button>
                     <div className="line-actions">
-                      <a className="open-link" href={line.href} target="_blank" rel="noopener noreferrer">
+                      <a className="open-link" href={line.href} target="_blank" rel="noopener noreferrer" title="Открыть адрес в новой вкладке">
                         Open ↗
                       </a>
                       <CopyButton value={line.href} />
@@ -146,12 +178,19 @@ export function RecordBoard({
           {selected ? (
             <>
               <div className="preview-window-bar">
-                <span className="tag">{selected.kindLabel}</span>
+                <span className="tag" title={selected.hint}>
+                  {selected.kindLabel}
+                </span>
                 <span className="preview-window-title">{selected.name}</span>
                 <span className="preview-window-url" title={selected.href}>
                   {selected.href}
                 </span>
-                <a className="open-link" href={selected.href} target="_blank" rel="noopener noreferrer">
+                <Hint
+                  align="end"
+                  label="Как устроено превью"
+                  text="Здесь открыта выбранная слева строка. Наши страницы грузятся напрямую. Страницы партнёра показываются без их скриптов, чтобы форма осталась в окне, а не ушла на сайт партнёра."
+                />
+                <a className="open-link" href={selected.href} target="_blank" rel="noopener noreferrer" title="Открыть адрес в новой вкладке">
                   Open ↗
                 </a>
               </div>

@@ -24,7 +24,15 @@ function compare(a: CatalogItem, b: CatalogItem, key: SortKey): number {
 }
 
 function KindChip({ item }: { item: CatalogItem }) {
-  return <span className={item.kind === "vsl" ? "mark-badge" : "tag"}>{item.kindLabel}</span>
+  const title =
+    item.kind === "vsl"
+      ? "vsl_checkout_partner: наш VSL, VSL партнёра и одна форма чекаута"
+      : "Обычный оффер из CampaignsMng"
+  return (
+    <span className={item.kind === "vsl" ? "mark-badge" : "tag"} title={title}>
+      {item.kindLabel}
+    </span>
+  )
 }
 
 export function CatalogBoard({
@@ -78,18 +86,20 @@ export function CatalogBoard({
           value={query}
           placeholder="Search by name"
           aria-label="Search by name"
+          title="Ищет по имени и id"
           onChange={(event) => setQuery(event.target.value)}
         />
         <div className="filter-row" role="group" aria-label="Type">
-          <FilterButton active={kind === "all"} onClick={() => setKind("all")} label="All" count={searched.length} />
-          <FilterButton active={kind === "offer"} onClick={() => setKind("offer")} label="Offers" count={offerCount} />
-          <FilterButton active={kind === "vsl"} onClick={() => setKind("vsl")} label="VSL checkout" count={vslCount} />
+          <FilterButton active={kind === "all"} onClick={() => setKind("all")} label="All" count={searched.length} title="Обычные офферы и VSL checkout вместе" />
+          <FilterButton active={kind === "offer"} onClick={() => setKind("offer")} label="Offers" count={offerCount} title="Офферы из CampaignsMng: их прелендеры и партнёрские ссылки" />
+          <FilterButton active={kind === "vsl"} onClick={() => setKind("vsl")} label="VSL checkout" count={vslCount} title="Только наш VSL, VSL партнёра и форма чекаута. Не все прелендеры" />
         </div>
         <label className="board-sort">
           <span className="board-sort-label">Sort</span>
           <select
             className="tool-select"
             aria-label="Sort"
+            title="Сортировка по имени, типу, числу прелендеров или ссылок"
             value={sortKey}
             onChange={(event) => chooseSort(event.target.value as SortKey)}
           >
@@ -99,14 +109,14 @@ export function CatalogBoard({
               </option>
             ))}
           </select>
-          <button type="button" className="dir-btn" onClick={() => setDirection((current) => (current === "asc" ? "desc" : "asc"))}>
+          <button type="button" className="dir-btn" title="Переключить направление сортировки" onClick={() => setDirection((current) => (current === "asc" ? "desc" : "asc"))}>
             {direction === "asc" ? "Ascending" : "Descending"}
           </button>
         </label>
         <div className="view-switch" role="group" aria-label="View">
-          <ViewButton active={view === "cards"} onClick={() => setView("cards")} label="Cards" />
-          <ViewButton active={view === "list"} onClick={() => setView("list")} label="List" />
-          <ViewButton active={view === "table"} onClick={() => setView("table")} label="Table" />
+          <ViewButton active={view === "cards"} onClick={() => setView("cards")} label="Cards" title="Плитки" />
+          <ViewButton active={view === "list"} onClick={() => setView("list")} label="List" title="Список" />
+          <ViewButton active={view === "table"} onClick={() => setView("table")} label="Table" title="Таблица" />
         </div>
         <span className="count-badge">
           {visible.length === items.length ? `${items.length} total` : `${visible.length} of ${items.length}`}
@@ -132,8 +142,12 @@ export function CatalogBoard({
                 <span className="item-meta">{item.id}</span>
                 <div className="offer-counts">
                   <KindChip item={item} />
-                  <span className="tag">{item.prelanders} prelanders</span>
-                  <span className="tag">{item.links} links</span>
+                  <span className="tag" title={item.kind === "vsl" ? "Наш VSL этого чекаута. Остальные прелендеры не считаются" : "Прелендеры этого оффера"}>
+                    {item.prelanders} prelanders
+                  </span>
+                  <span className="tag" title={item.kind === "vsl" ? "VSL партнёра и форма чекаута" : "Партнёрские ссылки"}>
+                    {item.links} links
+                  </span>
                 </div>
               </a>
             )
@@ -148,8 +162,12 @@ export function CatalogBoard({
                 <span className="catalog-id">{item.id}</span>
               </span>
               <KindChip item={item} />
-              <span className="catalog-count num">{item.prelanders} prelanders</span>
-              <span className="catalog-count num">{item.links} links</span>
+              <span className="catalog-count num" title={item.kind === "vsl" ? "Наш VSL этого чекаута" : "Прелендеры этого оффера"}>
+                {item.prelanders} prelanders
+              </span>
+              <span className="catalog-count num" title={item.kind === "vsl" ? "VSL партнёра и форма чекаута" : "Партнёрские ссылки"}>
+                {item.links} links
+              </span>
             </a>
           ))}
         </div>
@@ -200,23 +218,25 @@ function FilterButton({
   active,
   label,
   count,
+  title,
   onClick,
 }: {
   active: boolean
   label: string
   count: number
+  title: string
   onClick: () => void
 }) {
   return (
-    <button type="button" className={active ? "filter-btn is-active" : "filter-btn"} onClick={onClick}>
+    <button type="button" className={active ? "filter-btn is-active" : "filter-btn"} title={title} onClick={onClick}>
       {label} <span className="num">{count}</span>
     </button>
   )
 }
 
-function ViewButton({ active, label, onClick }: { active: boolean; label: string; onClick: () => void }) {
+function ViewButton({ active, label, title, onClick }: { active: boolean; label: string; title: string; onClick: () => void }) {
   return (
-    <button type="button" className={active ? "is-active" : undefined} aria-pressed={active} onClick={onClick}>
+    <button type="button" className={active ? "is-active" : undefined} aria-pressed={active} title={title} onClick={onClick}>
       {label}
     </button>
   )

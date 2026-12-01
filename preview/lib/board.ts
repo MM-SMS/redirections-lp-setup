@@ -14,4 +14,5 @@ export interface PreviewLine {
   href: string
   kindLabel: string
   note?: string
+  hint?: string
 }

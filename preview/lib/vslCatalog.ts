@@ -14,6 +14,7 @@ export interface VslCheckout {
   finalUrl: string
   showAfterSeconds: number
   label: string
+  prelanderId?: string
 }
 
 export interface VslCatalog {
@@ -56,6 +57,7 @@ function asCheckout(value: unknown): VslCheckout | null {
     finalUrl?: unknown
     showAfterSeconds?: unknown
     label?: unknown
+    prelanderId?: unknown
   }
   if (typeof item.id !== "string" || !item.id.trim()) return null
   if (typeof item.sourceVslUrl !== "string" || !isHttpUrl(item.sourceVslUrl)) return null
@@ -63,12 +65,14 @@ function asCheckout(value: unknown): VslCheckout | null {
   if (typeof item.showAfterSeconds !== "number" || !Number.isFinite(item.showAfterSeconds)) return null
   if (item.showAfterSeconds < 0) return null
   if (typeof item.label !== "string" || !item.label.trim()) return null
+  const prelanderId = typeof item.prelanderId === "string" ? item.prelanderId.trim() : ""
   return {
     id: item.id.trim(),
     sourceVslUrl: item.sourceVslUrl,
     finalUrl: item.finalUrl,
     showAfterSeconds: item.showAfterSeconds,
     label: item.label.trim(),
+    ...(prelanderId ? { prelanderId } : {}),
   }
 }
 
