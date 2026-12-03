@@ -1,0 +1,1191 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="/lp/seirun_v1/width=device-width, initial-scale=1">
+<meta name="robots" content="/lp/seirun_v1/noindex, nofollow">
+<title>Seirun Mold Monitor</title>
+<meta name="description" content="/lp/seirun_v1/Seirun turns red at the first signs of mold conditions, so you can fix the problem while it is still small.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/lp/seirun_v1/images/9d6d8cdf785726cdd02a0a37c85cb12cf5f7fbfced09b650386a4e724414a2df.webp" media="(max-width: 1023.98px)">
+<link rel="preload" as="image" href="/lp/seirun_v1/images/78e2dbceba3c607cd4791cf91450d85ca2fc591dda0ce23d7ac1d1706bf0ec63.webp" media="(min-width: 1024px)">
+<style>*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: #faf7f2;
+  color: #14151a;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+.accent { color: #e11d2e; }
+.section--dark .accent { color: #ff2d2d; }
+.c-green { color: #1e9e4a; }
+.c-amber { color: #e89b0c; }
+.c-red { color: #e11d2e; }
+
+/* ---------- Top bar ---------- */
+.announcement {
+  background: #e11d2e;
+  color: #fff;
+  text-align: center;
+  padding: 9px 12px;
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 14.52px;
+}
+
+/* ---------- Header ---------- */
+.header {
+  height: 56px;
+  background: #06070a;
+  padding: 0 16px 0 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.header__logo { color: #fff; font-weight: 800; font-size: 24px; line-height: 29.05px; }
+.header__nav { display: none; }
+.header__cta {
+  width: 128px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffd60a;
+  border-radius: 8px;
+  color: #0a0a0a;
+  font-family: 'Anton', sans-serif;
+  font-size: 16px;
+  line-height: 24.09px;
+  white-space: nowrap;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: #faf7f2;
+  padding: 28px 20px;
+}
+.hero__photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: 691px;
+  object-fit: cover;
+  z-index: 0;
+}
+.hero__fade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: linear-gradient(180deg, #faf7f2ed 0%, #faf7f2e5 30.62%, #faf7f200 36.14%, #0b0c1000 72.41%, #0b0c10 81.38%, #0b0c10 100%);
+}
+.hero__copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+.hero__head { display: flex; flex-direction: column; }
+.hero__title {
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 50px;
+  color: #14151a;
+}
+.hero__sub {
+  max-width: 330px;
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 25px;
+  color: #3c3c42;
+}
+.hero__zone { height: 372px; }
+
+/* ---------- CTA ---------- */
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+.cta__button {
+  width: 100%;
+  height: 66px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: #ffd60a;
+  border-radius: 12px;
+  color: #0b0c10;
+  font-family: 'Anton', sans-serif;
+  font-size: 22px;
+  line-height: 33.12px;
+  letter-spacing: 0.33px;
+  white-space: nowrap;
+}
+.cta__button.cta__button--shadowed { box-shadow: 0 4px 0 #c79900; }
+.cta__button .cta__arrow { width: 22px; height: 22px; }
+.cta__guarantee {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 15.73px;
+  color: #4a4e57;
+}
+.cta__guarantee img { width: 17px; height: 17px; }
+.hero .cta__guarantee { color: #bebec3; }
+.section--dark .cta__guarantee { color: #9ca3af; }
+
+/* ---------- Sections ---------- */
+.section {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 44px 20px;
+  background: #fff;
+}
+.section.section--cream { background: #faf7f2; }
+.section.section--dark { background: #0b0c10; }
+.section__head { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.section__title {
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 37px;
+  color: #14151a;
+}
+.section--dark .section__title { color: #fff; }
+.section__lead {
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 20.57px;
+  color: #3a3d45;
+}
+.section--dark .section__lead { color: #d1d5db; }
+
+.badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 5px 9px;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 14.52px;
+  white-space: nowrap;
+}
+.badge--dark { background: #14151a; }
+.badge--red { background: #e11d2e; }
+.badge--green { background: #1e9e4a; }
+.badge--chip { background: #eaf6ee; color: #1e9e4a; white-space: pre; }
+
+/* ---------- Tiles (S2, S8) ---------- */
+.tile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+}
+.tile-grid__item {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.tile-grid__item > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tile-grid__item .badge { position: absolute; left: 8px; bottom: 8px; }
+
+/* ---------- S3 ---------- */
+.timeline { background: #faf7f2; padding-bottom: 110px; }
+.timeline__bg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 691px;
+  background-image: url(/lp/seirun_v1/images/a192d4b656338e6a01fdcff08e74c35a1f6320522c4c3a587497c0fde9dcd94c.webp);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.timeline > *:not(.timeline__bg) { position: relative; z-index: 1; }
+.timeline__stages { display: flex; flex-direction: column; gap: 16px; }
+.timeline__stage {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding-left: 12px;
+  border-left: 4px solid var(--c);
+}
+.timeline__stage--grey { --c: #6b6f78; }
+.timeline__stage--amber { --c: #e89b0c; }
+.timeline__stage--red { --c: #e11d2e; }
+.timeline__stage > img {
+  flex: 0 0 auto;
+  width: 186px;
+  height: 124px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.timeline__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.timeline__text .badge { background: var(--c); }
+.timeline__text p { font-weight: 700; font-size: 16px; line-height: 19.36px; color: #14151a; }
+.timeline__footer { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
+.timeline__bridge {
+  text-align: center;
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 20.57px;
+  color: #14151a;
+}
+
+/* ---------- Split sections (S4, S5, S7) ---------- */
+.split > .split__copy { display: contents; }
+.split > .split__image { order: 2; }
+.split > .split__copy > * { order: 3; }
+.split > .split__copy > .split__before-image { order: 1; }
+.split__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 350 / 438;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.health__symptoms { display: flex; flex-direction: column; gap: 16px; }
+.health__symptoms li { display: flex; align-items: center; gap: 10px; }
+.health__symptoms img { flex: 0 0 auto; width: 22px; height: 22px; }
+.health__symptoms span { flex: 1; font-weight: 700; font-size: 17px; line-height: 20.57px; color: #fff; }
+
+/* S5 screens */
+.solution__states { display: flex; gap: 8px; width: 100%; }
+.solution__state {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.solution__state img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.solution__state strong { font-weight: 900; font-size: 12px; line-height: 14.52px; }
+.solution__state span { font-weight: 600; font-size: 13px; line-height: 15.73px; color: #3a3d45; }
+
+/* ---------- S6 ---------- */
+.how-it-works__chips { display: flex; gap: 8px; }
+.how-it-works__steps { display: flex; flex-direction: column; gap: 16px; }
+.how-it-works__step { display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 0; }
+.how-it-works__step-image {
+  position: relative;
+  aspect-ratio: 350 / 233;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.how-it-works__step-image > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.how-it-works__number {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  background: #ffd60a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Anton', sans-serif;
+  font-size: 20px;
+  line-height: 30.11px;
+  color: #14151a;
+}
+.how-it-works__step p { font-weight: 700; font-size: 17px; line-height: 20.57px; color: #14151a; }
+
+/* ---------- S7 ---------- */
+.cost__stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #17191f;
+  border: 1px solid #2a2d36;
+  border-radius: 12px;
+}
+.cost__stat strong {
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 45.16px;
+  color: #ff2d2d;
+  white-space: nowrap;
+}
+.cost__stat span { flex: 1; font-weight: 700; font-size: 16px; line-height: 19.36px; color: #fff; }
+.cost__sources { font-weight: 700; font-size: 12px; line-height: 14.52px; color: #fff; opacity: 0.7; }
+.cost__fixline {
+  padding: 12px 14px;
+  background: #13261a;
+  border: 1px solid #2f6b43;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 19.36px;
+  color: #fff;
+}
+
+/* ---------- S9 FAQ ---------- */
+.faq__list { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+.faq__item {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.faq__item h3 { font-weight: 800; font-size: 17px; line-height: 20.57px; color: #14151a; }
+.faq__item p { font-weight: 500; font-size: 16px; line-height: 19.36px; color: #3a3d45; }
+
+/* ---------- S10 Offer ---------- */
+.offer .section__title { text-align: center; }
+.offer__card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 16px 20px 16px;
+  background: #faf7f2;
+  border: 1px solid #e6e0d6;
+  border-radius: 16px;
+}
+.offer__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.offer__details { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.offer__name-row { display: flex; align-items: center; gap: 10px; }
+.offer__name {
+  font-family: 'Anton', sans-serif;
+  font-size: 24px;
+  line-height: 36.13px;
+  color: #14151a;
+  white-space: nowrap;
+}
+.badge--off { align-self: center; font-size: 13px; line-height: 15.73px; }
+.offer__feature { display: flex; align-items: center; gap: 10px; }
+.offer__feature img { flex: 0 0 auto; width: 22px; height: 22px; }
+.offer__feature span { flex: 1; font-weight: 700; font-size: 16px; line-height: 19.36px; color: #14151a; }
+.offer__note { text-align: center; font-weight: 500; font-size: 13px; line-height: 15.73px; color: #6b6f78; }
+
+/* ---------- Footer ---------- */
+.footer {
+  background: #0b0c10;
+  padding: 28px 20px 96px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.footer__links { font-weight: 600; font-size: 13px; line-height: 15.73px; color: #c9cbd1; }
+.footer__links .footer__separator { display: inline-block; margin: 0 0.6em; }
+.footer__copyright { font-weight: 500; font-size: 12px; line-height: 14.52px; color: #8a8d96; }
+
+/* ---------- Sticky bar (mobile) ---------- */
+.sticky-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  height: 76px;
+  padding: 10px 14px 14px 14px;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  box-shadow: 0 -4px 16px #00000026;
+}
+.sticky-cta__button {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: #ffd60a;
+  border-radius: 12px;
+  box-shadow: 0 10px 36px #ffd60a59;
+  color: #0b0c10;
+  font-family: 'Anton', sans-serif;
+  font-size: 19px;
+  line-height: 28.6px;
+  letter-spacing: 0.28px;
+  white-space: nowrap;
+}
+.sticky-cta__button img { width: 22px; height: 22px; }
+
+/* =================== Desktop =================== */
+@media (min-width: 1024px) {
+  .mobile-break { display: none; }
+
+  .announcement { padding: 10px 0; font-size: 14px; line-height: 16.94px; }
+
+  .header { height: 72px; padding: 0 max(40px, calc(50% - 620px)); }
+  .header__logo { font-size: 28px; line-height: 33.89px; }
+  .header__nav {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 18.15px;
+    color: #ffffffd1;
+  }
+  .header__cta {
+    width: auto;
+    height: auto;
+    padding: 9px 22px;
+    font-size: 18px;
+    line-height: 27.1px;
+  }
+
+  /* Hero */
+  .hero {
+    height: 624px;
+    padding: 103px max(40px, calc(50% - 620px)) 0;
+  }
+  .hero__photo { top: -189px; height: 813px; }
+  .hero__fade {
+    inset: 0 auto 0 0;
+    width: 56.944%;
+    background-image: linear-gradient(90deg, #faf7f2e0 0%, #faf7f2d1 60%, #faf7f24d 85%, #faf7f200 100%);
+  }
+  .hero__copy { width: 660px; max-width: 100%; gap: 40px; }
+  .hero__head { gap: 16px; }
+  .hero__title { font-size: 80px; line-height: 78.4px; letter-spacing: 0.4px; }
+  .hero__sub { max-width: 520px; font-size: 21px; line-height: 30.45px; }
+  .hero__zone { display: none; }
+  .hero__cta { width: 560px; max-width: 100%; }
+  .hero__cta .cta__button {
+    height: 80px;
+    border: 2px solid #0b0c10;
+    box-shadow: 0 6px 0 #0b0c10;
+    font-size: 28px;
+    line-height: 42.15px;
+    letter-spacing: 0.42px;
+  }
+  .hero__cta .cta__button .cta__arrow { width: 28px; height: 28px; }
+  .hero .cta__guarantee { color: #505056; font-size: 14px; line-height: 16.94px; }
+
+  .cta { width: 480px; max-width: 100%; }
+
+  /* Sections */
+  .section { padding: 80px max(40px, calc(50% - 570px)); gap: 28px; }
+  .section__head { gap: 14px; align-items: center; }
+  .section__head .badge { align-self: center; }
+  .section__title { font-size: 50px; line-height: 55px; text-align: center; }
+  .section__head .section__title, .section__head .section__lead { width: 100%; }
+  .section__lead { font-size: 20px; line-height: 24.2px; }
+  .hidden-spots .section__lead, .timeline .section__lead, .rooms .section__lead { text-align: center; }
+  .badge { padding: 6px 11px; border-radius: 7px; font-size: 14px; line-height: 16.94px; }
+
+  .tile-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .tile-grid__item { border-radius: 16px; }
+  .tile-grid__item .badge { left: 12px; bottom: 12px; }
+
+  /* S3 */
+  .timeline { padding-bottom: 80px; }
+  .timeline__bg {
+    inset: 0;
+    height: auto;
+    background-image: linear-gradient(90deg, #faf7f200 0%, #faf7f200 5%, #faf7f2e5 11.5%, #faf7f2e5 88.5%, #faf7f200 95%, #faf7f200 100%), url(/lp/seirun_v1/images/3a19c79569f66af3afca06f08fb0acab67c123c0f70d5fe3afe08b0f6fb37bfd.webp);
+    background-size: auto, cover;
+    background-position: center, center;
+  }
+  .timeline__stages { flex-direction: row; align-items: flex-start; gap: 24px; }
+  .timeline__stage {
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px 0 0 0;
+    border-left: 0;
+    border-top: 4px solid var(--c);
+  }
+  .timeline__stage > img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 364 / 243;
+    border-radius: 16px;
+  }
+  .timeline__text { flex: 0 0 auto; gap: 12px; }
+  .timeline__text p { font-size: 20px; line-height: 24.2px; }
+  .timeline__footer { align-items: center; }
+  .timeline__bridge { font-size: 20px; line-height: 24.2px; }
+
+  /* Split */
+  .split { flex-direction: row; align-items: center; gap: 64px; }
+  .split > .split__copy {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 22px;
+  }
+  .split > .split__image,
+  .split > .split__copy > *,
+  .split > .split__copy > .split__before-image { order: 0; }
+  .split__image {
+    flex: 0 0 auto;
+    width: min(520px, 45.6%);
+    aspect-ratio: 520 / 650;
+    border-radius: 16px;
+  }
+  .split .section__title { text-align: left; font-size: 52px; line-height: 57px; }
+  .health .section__title { font-size: 54px; line-height: 59px; }
+  .cost > .split__copy { gap: 16px; }
+
+  .health__symptoms { gap: 22px; }
+  .health__symptoms li { gap: 12px; }
+  .health__symptoms img { width: 26px; height: 26px; }
+  .health__symptoms span { font-size: 21px; line-height: 25.41px; }
+
+  .solution__states { gap: 12px; }
+  .solution__state { gap: 8px; }
+  .solution__state img {
+    width: 150px;
+    height: 200px;
+    aspect-ratio: auto;
+    object-fit: contain;
+    border-radius: 14px;
+  }
+  .solution__state strong { font-size: 16px; line-height: 19.36px; }
+  .solution__state span { font-size: 15px; line-height: 18.15px; }
+
+  /* S6 */
+  .how-it-works .section__head { gap: 16px; }
+  .how-it-works__chips { gap: 10px; }
+  .badge--chip { font-size: 15px; line-height: 18.15px; }
+  .how-it-works__steps { flex-direction: row; gap: 24px; }
+  .how-it-works__step { gap: 14px; }
+  .how-it-works__step-image { aspect-ratio: 558 / 372; border-radius: 16px; }
+  .how-it-works__number {
+    top: 12px;
+    left: 12px;
+    width: 42px;
+    height: 42px;
+    border-radius: 21px;
+    font-size: 24px;
+    line-height: 36.13px;
+  }
+  .how-it-works__step p { font-size: 20px; line-height: 24.2px; }
+
+  /* S7 */
+  .cost__stat { gap: 16px; padding: 14px 18px; }
+  .cost__stat strong { font-size: 36px; line-height: 54.19px; }
+  .cost__stat span { font-size: 19px; line-height: 22.99px; }
+  .cost__fixline { padding: 14px 18px; font-size: 19px; line-height: 22.99px; }
+
+  /* S8 */
+  .rooms { align-items: center; }
+  .rooms .section__title, .rooms .section__lead { width: 100%; }
+
+  /* S9 */
+  .faq { align-items: center; gap: 16px; }
+  .faq__list { width: 800px; max-width: 100%; gap: 14px; }
+  .faq__item { padding: 20px 24px; gap: 8px; }
+  .faq__item h3 { font-size: 20px; line-height: 24.2px; }
+  .faq__item p { font-size: 18px; line-height: 21.78px; }
+
+  /* S10 */
+  .offer { align-items: center; }
+  .offer .section__title { width: 100%; }
+  .offer__card {
+    width: 1000px;
+    max-width: 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+    padding: 28px 40px 28px 28px;
+    border-radius: 20px;
+  }
+  .offer__image {
+    flex: 0 0 auto;
+    width: min(440px, 46%);
+    border-radius: 14px;
+  }
+  .offer__details { flex: 1; gap: 16px; }
+  .offer__name-row { gap: 12px; }
+  .offer__name { font-size: 32px; line-height: 48.17px; }
+  .badge--off { font-size: 15px; line-height: 18.15px; }
+  .offer__feature { gap: 12px; }
+  .offer__feature img { width: 24px; height: 24px; }
+  .offer__feature span { font-size: 19px; line-height: 22.99px; }
+  .offer__details .cta { width: 100%; }
+  .offer__note { text-align: left; font-size: 14px; line-height: 16.94px; }
+
+  /* Footer */
+  .footer { padding: 36px 0; gap: 10px; }
+  .footer__links { font-size: 14px; line-height: 16.94px; }
+  .footer__copyright { font-size: 13px; line-height: 15.73px; }
+
+  .sticky-cta { display: none; }
+}
+
+/* FAQ collapsed by default */
+.faq details.faq__item { display: block; }
+.faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary h3 { margin: 0; }
+.faq__icon { position: relative; flex: 0 0 18px; width: 18px; height: 18px; }
+.faq__icon::before, .faq__icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2.5px; border-radius: 2px; background: #14151a; transform: translate(-50%, -50%); transition: transform .2s ease; }
+.faq__icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq__item[open] .faq__icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+.faq__item p { margin-top: 8px; }
+
+/* state images blend into cream section */
+.solution__state img { background: transparent; mix-blend-mode: darken; }
+.faq__item[open] .faq__icon::after { opacity: 0; }
+
+/* Sticky top header instead of bottom sticky bar */
+.header { position: sticky; top: 0; z-index: 50; }
+.footer { padding-bottom: 28px; }
+@media (min-width: 1024px) { .footer { padding-bottom: 36px; } }
+</style>
+
+<style id="holiday-banners">
+@import url(https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap);
+
+.holiday-banner {
+  position: sticky;
+  top: -1px;
+  z-index: 60;
+  width: 100%;
+  padding: 10px 0;
+  color: #fff;
+  background: linear-gradient(135deg, #0a6b3a 0%, #0f4c28 55%, #c4162a 100%);
+  font-family: 'Montserrat', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+.holiday-wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: content-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  column-gap: 32px;
+}
+.holiday-sticky .holiday-wrap { justify-content: space-between; }
+.holiday-msg { display: flex; align-items: center; gap: 10px; }
+.holiday-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: block;
+  color: #fff;
+}
+.holiday-txt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: -2px -6px;
+}
+.holiday-head {
+  margin: 0;
+  padding: 2px 6px;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.33;
+  text-align: center;
+  align-self: center;
+  color: #fff;
+  text-wrap: balance;
+}
+.holiday-accent { color: #ffd60a; }
+.holiday-tag { display: flex; align-items: center; padding: 2px 6px; }
+.holiday-tag svg { display: block; height: 24px; width: auto; color: #c4162a; }
+.holiday-tag-body {
+  background: #c4162a;
+  height: 24px;
+  border-radius: 0 4px 4px 0;
+  padding: 0 12px 0 5px;
+  display: flex;
+  align-items: center;
+}
+.holiday-tag-body p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.33;
+  font-style: italic;
+  font-weight: 400;
+  color: #fff;
+  white-space: nowrap;
+}
+.holiday-tag-body b { font-weight: 700; }
+.holiday-logo {
+  display: none;
+  max-width: 132px;
+  max-height: 44px;
+  filter: brightness(0) invert(1);
+}
+.holiday-cta-wrap { margin-top: 10px; }
+.holiday-cta {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 192px;
+  padding: 8px 10px;
+  background: #ffd60a;
+  color: #0a0a0a;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  white-space: nowrap;
+  text-decoration: none;
+  border-radius: 6px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .05));
+  transition: all .15s;
+}
+.holiday-cta:hover {
+  transform: scale(1.05);
+  filter: brightness(1.03) drop-shadow(0 4px 3px rgba(0, 0, 0, .07)) drop-shadow(0 2px 2px rgba(0, 0, 0, .06));
+}
+.header { position: relative; }
+
+@media (min-width: 768px) {
+  .holiday-wrap { flex-direction: row; min-height: 44px; }
+  .holiday-txt { flex-wrap: nowrap; }
+  .holiday-head { font-size: 24px; }
+  .holiday-tag svg,
+  .holiday-tag-body { height: 35px; }
+  .holiday-tag-body p { font-size: 24px; }
+  .holiday-cta-wrap { margin-top: 0; }
+}
+@media (min-width: 1024px) {
+  .holiday-sticky .holiday-wrap { column-gap: 24px; }
+}
+@media (min-width: 1280px) {
+  .holiday-wrap { column-gap: 48px; }
+  .holiday-sticky .holiday-wrap { column-gap: 24px; }
+  .holiday-logo { display: block; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- Christmas & New Year top banner -->
+<div class="holiday-banner" id="holiday-top-banner">
+  <div class="holiday-wrap">
+    <div class="holiday-msg">
+      <svg class="holiday-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19M12 5l-3-3m3 3 3-3M12 19l-3 3m3-3 3 3M5 12l-3-3m3 3-3 3M19 12l3-3m-3 3 3 3"/>
+      </svg>
+      <div class="holiday-txt">
+        <p class="holiday-head">
+          <span class="holiday-accent">CHRISTMAS &amp; NEW YEAR</span>
+          <span>Sale Is Here</span>
+        </p>
+        <div class="holiday-tag">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="182.089 224.42 19.2 42" aria-hidden="true">
+            <path fill="currentColor" fill-rule="evenodd" d="M199.544 224.42a5.87 5.87 0 0 0-4.655 2.27l-11.869 15.438a4.454 4.454 0 0 0 0 5.45l11.869 16.572a5.87 5.87 0 0 0 4.655 2.27h1.745v-42zm-6.978 22.712c1.285 0 2.327-1.016 2.327-2.269s-1.042-2.27-2.327-2.27c-1.286 0-2.328 1.016-2.328 2.27 0 1.253 1.042 2.269 2.328 2.269" clip-rule="evenodd"/>
+          </svg>
+          <div class="holiday-tag-body">
+            <p>Up to <b>70%</b> OFF</p>
+          </div>
+        </div>
+      </div>
+      <svg class="holiday-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19M12 5l-3-3m3 3 3-3M12 19l-3 3m3-3 3 3M5 12l-3-3m3 3-3 3M19 12l3-3m-3 3 3 3"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <a class="header__logo button-main" href="#" id="checkout_cta">seirun</a>
+  <nav class="header__nav" aria-label="Primary">
+    <a href="#where">Where Mold Hides</a>
+    <a href="#how">How It Works</a>
+    <a href="#rooms">Every Room</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="header__cta button-main" href="#">GET 70% OFF</a>
+</header>
+
+<main>
+
+<section class="hero">
+  <picture>
+    <source media="(min-width: 1024px)" srcset="/lp/seirun_v1/images/78e2dbceba3c607cd4791cf91450d85ca2fc591dda0ce23d7ac1d1706bf0ec63.webp">
+    <img class="hero__photo" src="/lp/seirun_v1/images/9d6d8cdf785726cdd02a0a37c85cb12cf5f7fbfced09b650386a4e724414a2df.webp" alt="Seirun mold monitor showing a red warning screen at home" width="390" height="691" fetchpriority="high">
+  </picture>
+  <div class="hero__fade"></div>
+  <div class="hero__copy">
+    <div class="hero__head">
+      <h1 class="hero__title">STOP BREATHING<br>HIDDEN MOLD<br><span class="accent">BEFORE IT SPREADS</span></h1>
+      <p class="hero__sub">Seirun turns red at the first spots, so you fix it while it's still small.</p>
+    </div>
+    <div class="hero__zone"></div>
+    <div class="cta hero__cta">
+      <a class="cta__button button-main" href="#">
+        <span>GET 70% OFF</span>
+        <picture>
+          <source media="(min-width: 1024px)" srcset="/lp/seirun_v1/images/275dd9b46463c87216eadea72cdb067a652c5f5a13ee68e6140794affabc03e6.svg">
+          <img class="cta__arrow" src="/lp/seirun_v1/images/74f1f3393f5f87e5d1edebed3225e19416be4b40d31fa019e73e2304de58369a.svg" alt="" loading="lazy" width="22" height="22">
+        </picture>
+      </a>
+      <div class="cta__guarantee">
+        <img src="/lp/seirun_v1/images/1da23fefa5b261a4bfb8f4a468c534740cf2571f96d1e9c2601d231fbc50f183.svg" alt="" loading="lazy" width="17" height="17">
+        <span>60-Day Money-Back Guarantee</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section hidden-spots" id="where">
+  <div class="section__head">
+    <span class="badge badge--dark">THE HIDDEN PROBLEM</span>
+    <h2 class="section__title">MOLD STARTS <span class="accent">WHERE YOU CAN'T SEE IT</span></h2>
+    <p class="section__lead">It grows in the dark, damp spots you never check.</p>
+  </div>
+  <ul class="tile-grid">
+    <li class="tile-grid__item">
+      <img src="/lp/seirun_v1/images/e591509e8ded1deac293eb45393aba178234d6c8a3453594ff52fabece92d239.webp" alt="Mold on the wall behind a dresser" loading="lazy" width="171" height="171">
+      <span class="badge badge--red">BEHIND THE DRESSER</span>
+    </li>
+    <li class="tile-grid__item">
+      <img src="/lp/seirun_v1/images/e2653760d22f43161e622506cc912727ea5163cbf8988204e0722a83a8752bb9.webp" alt="Mold growing in the cabinet under a sink" loading="lazy" width="171" height="171">
+      <span class="badge badge--red">UNDER THE SINK</span>
+    </li>
+    <li class="tile-grid__item">
+      <img src="/lp/seirun_v1/images/07ba05e483bcdc9a3e55da8b25c833b53d997a639be9545d4337556c69036f9c.webp" alt="Mold inside an air vent" loading="lazy" width="171" height="171">
+      <span class="badge badge--red">IN THE AIR VENT</span>
+    </li>
+    <li class="tile-grid__item">
+      <img src="/lp/seirun_v1/images/d9460edfb295b22f2ae160e48f0552f1abb1c8de3e5d4c23c385c00f512eec32.webp" alt="Mold on a closet wall behind hanging clothes" loading="lazy" width="171" height="171">
+      <span class="badge badge--red">BEHIND YOUR CLOTHES</span>
+    </li>
+  </ul>
+</section>
+
+<!-- Christmas & New Year sticky banner -->
+<div class="holiday-banner holiday-sticky" id="holiday-sticky-banner">
+  <div class="holiday-wrap">
+    <img class="holiday-logo" src="/lp/seirun_v1/images/cd38d433e898773725f8e5003e6219cfd8c43eb5cd9f528ed8751aea9c75fba4.svg" alt="Seirun">
+    <div class="holiday-msg">
+      <svg class="holiday-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19M12 5l-3-3m3 3 3-3M12 19l-3 3m3-3 3 3M5 12l-3-3m3 3-3 3M19 12l3-3m-3 3 3 3"/>
+      </svg>
+      <div class="holiday-txt">
+        <p class="holiday-head">
+          <span class="holiday-accent">CHRISTMAS &amp; NEW YEAR</span>
+          <span>Sale Is Here</span>
+        </p>
+        <div class="holiday-tag">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="182.089 224.42 19.2 42" aria-hidden="true">
+            <path fill="currentColor" fill-rule="evenodd" d="M199.544 224.42a5.87 5.87 0 0 0-4.655 2.27l-11.869 15.438a4.454 4.454 0 0 0 0 5.45l11.869 16.572a5.87 5.87 0 0 0 4.655 2.27h1.745v-42zm-6.978 22.712c1.285 0 2.327-1.016 2.327-2.269s-1.042-2.27-2.327-2.27c-1.286 0-2.328 1.016-2.328 2.27 0 1.253 1.042 2.269 2.328 2.269" clip-rule="evenodd"/>
+          </svg>
+          <div class="holiday-tag-body">
+            <p>Up to <b>70%</b> OFF</p>
+          </div>
+        </div>
+      </div>
+      <svg class="holiday-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19M12 5l-3-3m3 3 3-3M12 19l-3 3m3-3 3 3M5 12l-3-3m3 3-3 3M19 12l3-3m-3 3 3 3"/>
+      </svg>
+    </div>
+    <div class="holiday-cta-wrap">
+      <a class="holiday-cta button-main" href="#">ORDER NOW</a>
+    </div>
+  </div>
+</div>
+
+<section class="section timeline">
+  <div class="timeline__bg"></div>
+  <div class="section__head">
+    <h2 class="section__title">BY THE TIME YOU SEE IT, <span class="accent">IT'S BEEN GROWING FOR WEEKS</span></h2>
+    <p class="section__lead">Same bathroom corner. Nobody noticed until it was too late.</p>
+  </div>
+  <div class="timeline__stages">
+    <div class="timeline__stage timeline__stage--grey">
+      <img src="/lp/seirun_v1/images/c7b405610f9b1f7aec8b158c1c81eecf0380b03dc7363397961094a8065218c4.webp" alt="Bathroom corner that still looks clean on day 2" loading="lazy" width="186" height="124">
+      <div class="timeline__text">
+        <span class="badge">DAY 2</span>
+        <p>Looks clean. But the air is already damp.</p>
+      </div>
+    </div>
+    <div class="timeline__stage timeline__stage--amber">
+      <img src="/lp/seirun_v1/images/854dcfcd46071f5b05f19d6822cca905f8241a354a8c21d44f645bda38b959e2.webp" alt="The same bathroom corner with a few grey mold dots at week 3" loading="lazy" width="186" height="124">
+      <div class="timeline__text">
+        <span class="badge">WEEK 3</span>
+        <p>A few grey dots. Easy to miss.</p>
+      </div>
+    </div>
+    <div class="timeline__stage timeline__stage--red">
+      <img src="/lp/seirun_v1/images/ab6d928500b7b66027de3cac43b347741308096418bf5fe809754cd61c06a5cd.webp" alt="The same bathroom corner covered in black mold at month 2" loading="lazy" width="186" height="124">
+      <div class="timeline__text">
+        <span class="badge">MONTH 2</span>
+        <p>Black ceiling. Spores in every breath.</p>
+      </div>
+    </div>
+  </div>
+  <div class="timeline__footer">
+    <div class="cta">
+      <a class="cta__button cta__button--shadowed button-main" href="#">
+        <span>PROTECT MY HOME – 70% OFF</span>
+        <img class="cta__arrow" src="/lp/seirun_v1/images/74f1f3393f5f87e5d1edebed3225e19416be4b40d31fa019e73e2304de58369a.svg" alt="" loading="lazy" width="22" height="22">
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark split health">
+  <img class="split__image" src="/lp/seirun_v1/images/000b5bb6dded99144838ac64461b409367ea0470aaa114a136f3af4b4b1c836f.webp" alt="Bedroom wall behind a bed where mold can grow unseen" loading="lazy" width="350" height="438">
+  <div class="split__copy">
+    <h2 class="section__title split__before-image">YOU BREATHE IT<br><span class="accent">EVERY NIGHT</span></h2>
+    <p class="section__lead split__before-image">The wall behind your bed looks clean. Inside it, mold can grow for months while you sleep.</p>
+    <ul class="health__symptoms">
+      <li><img src="/lp/seirun_v1/images/a90cdbb1c09c273b2d4d2cccb266df1bd328160f3d1fddc1fdd0398417f70812.svg" alt="" loading="lazy" width="22" height="22"><span>The cough that never fully goes away</span></li>
+      <li><img src="/lp/seirun_v1/images/36b172d96e39b645685101d421eeccde8c7d63ea853f8479f321af0ca1c3c6d7.svg" alt="" loading="lazy" width="22" height="22"><span>Waking up stuffy every single morning</span></li>
+      <li><img src="/lp/seirun_v1/images/5cc2059bd58b63370f818b651653af30b6f3b29813e07e445bee4d2d042b1571.svg" alt="" loading="lazy" width="22" height="22"><span>That musty smell you stopped noticing</span></li>
+    </ul>
+    <div class="cta">
+      <a class="cta__button cta__button--shadowed button-main" href="#">
+        <span>PROTECT MY HOME – 70% OFF</span>
+        <img class="cta__arrow" src="/lp/seirun_v1/images/74f1f3393f5f87e5d1edebed3225e19416be4b40d31fa019e73e2304de58369a.svg" alt="" loading="lazy" width="22" height="22">
+      </a>
+      <div class="cta__guarantee">
+        <img src="/lp/seirun_v1/images/d2f8aac75bd516e29cb1b3ed4f5f834d8e63f02939c7b6181bb887b010ef1f49.svg" alt="" loading="lazy" width="17" height="17">
+        <span>60-Day Money-Back Guarantee</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream split solution">
+  <div class="split__copy">
+    <span class="badge badge--green split__before-image">THE FIX</span>
+    <h2 class="section__title split__before-image">SEIRUN <span class="accent">TURNS RED</span> BEFORE MOLD TAKES HOLD</h2>
+    <p class="section__lead split__before-image">It reads the damp air mold needs to grow, and warns you while there is still time to stop it.</p>
+    <div class="solution__states">
+      <div class="solution__state">
+        <img src="/lp/seirun_v1/images/59bcefc00f2d522d2474379cc2298ff08ca90699378d699257b04bb3af6cc7b7.webp" alt="Seirun screen showing the green SAFE status" loading="lazy" width="111" height="148">
+        <strong class="c-green">SAFE</strong>
+        <span>Air is dry. Relax.</span>
+      </div>
+      <div class="solution__state">
+        <img src="/lp/seirun_v1/images/d8fa007b2d3002b7e303e2af3420e2aa5da9c3e2b0629d82928761bc7cba661b.webp" alt="Seirun screen showing the amber MOLD RISK status" loading="lazy" width="111" height="148">
+        <strong class="c-amber">MOLD RISK</strong>
+        <span>Open a window.</span>
+      </div>
+      <div class="solution__state">
+        <img src="/lp/seirun_v1/images/d6fa6830d1b22309fec32962982a69051d34402f8a96642e137356a0a29b7c40.webp" alt="Seirun screen showing the red MOLD DETECTED status" loading="lazy" width="111" height="148">
+        <strong class="c-red">MOLD DETECTED</strong>
+        <span>Fix it today.</span>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="cta__button cta__button--shadowed button-main" href="#">
+        <span>PROTECT MY HOME – 70% OFF</span>
+        <img class="cta__arrow" src="/lp/seirun_v1/images/74f1f3393f5f87e5d1edebed3225e19416be4b40d31fa019e73e2304de58369a.svg" alt="" loading="lazy" width="22" height="22">
+      </a>
+      <div class="cta__guarantee">
+        <img src="/lp/seirun_v1/images/d2f8aac75bd516e29cb1b3ed4f5f834d8e63f02939c7b6181bb887b010ef1f49.svg" alt="" loading="lazy" width="17" height="17">
+        <span>60-Day Money-Back Guarantee</span>
+      </div>
+    </div>
+  </div>
+  <img class="split__image" src="/lp/seirun_v1/images/f681cf50fb0c1d51e85b874da12ebcd0c56b67c221a4531e9062c2541612df43.webp" alt="Seirun mold monitor with its screen turned red" loading="lazy" width="350" height="438">
+</section>
+
+<section class="section how-it-works" id="how">
+  <div class="section__head">
+    <h2 class="section__title">SWITCH IT ON. <br class="mobile-break"><span class="accent">GLANCE. DONE.</span></h2>
+    <div class="how-it-works__chips">
+      <span class="badge badge--chip">✓  NO APP</span>
+      <span class="badge badge--chip">✓  NO WIFI</span>
+      <span class="badge badge--chip">✓  NO SETUP</span>
+    </div>
+  </div>
+  <div class="how-it-works__steps">
+    <div class="how-it-works__step">
+      <div class="how-it-works__step-image">
+        <img src="/lp/seirun_v1/images/7b095e1abfc24fa75860b4b1d4da8991e80a4dd0ce2e514df8e12879cc3b1f41.webp" alt="Pressing the middle button on the Seirun monitor" loading="lazy" width="350" height="233">
+        <span class="how-it-works__number">1</span>
+      </div>
+      <p>Press the middle button. It's on. That's the whole setup.</p>
+    </div>
+    <div class="how-it-works__step">
+      <div class="how-it-works__step-image">
+        <img src="/lp/seirun_v1/images/6560fb9bba3e87fa6674b565207856c50fcca92bc233b93dbcedc541e9fb92fd.webp" alt="Seirun monitor standing in a room with its color screen visible" loading="lazy" width="350" height="233">
+        <span class="how-it-works__number">2</span>
+      </div>
+      <p>Put it in any room and glance at the big color screen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark split cost">
+  <img class="split__image" src="/lp/seirun_v1/images/adeb1eccc3f00946d54a9f0013568f25c758c873bd4052b33e9663a0e897aa78.webp" alt="Wall torn open during mold removal" loading="lazy" width="350" height="438">
+  <div class="split__copy">
+    <h2 class="section__title split__before-image">MISS IT, AND THEY<br><span class="accent">RIP OUT YOUR WALLS</span></h2>
+    <p class="section__lead split__before-image">This is what happens when nobody notices in time.</p>
+    <div class="cost__stat"><strong>$2,368</strong><span>average mold removal bill*</span></div>
+    <div class="cost__stat"><strong>$20,000</strong><span>worst case, when it's inside your walls*</span></div>
+    <div class="cost__stat"><strong>$0</strong><span>what most insurance pays for damp mold*</span></div>
+    <p class="cost__sources">*Average removal cost and wall-repair range: HomeAdvisor/Angi 2026 cost data. Insurance: most home policies exclude mold caused by humidity or condensation (Insurance Information Institute).</p>
+    <div class="cost__fixline">Seirun costs a tiny fraction of one repair bill. And it's 70% off for first-time customers.</div>
+    <div class="cta">
+      <a class="cta__button cta__button--shadowed button-main" href="#">
+        <span>PROTECT MY HOME – 70% OFF</span>
+        <img class="cta__arrow" src="/lp/seirun_v1/images/74f1f3393f5f87e5d1edebed3225e19416be4b40d31fa019e73e2304de58369a.svg" alt="" loading="lazy" width="22" height="22">
+      </a>
+      <div class="cta__guarantee">
+        <img src="/lp/seirun_v1/images/d2f8aac75bd516e29cb1b3ed4f5f834d8e63f02939c7b6181bb887b010ef1f49.svg" alt="" loading="lazy" width="17" height="17">
+        <span>60-Day Money-Back Guarantee</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section rooms" id="rooms">
+  <h2 class="section__title">EVERY DAMP ROOM <br class="mobile-break"><span class="accent">NEEDS ONE</span></h2>
+  <p class="section__lead">Mold starts room by room. Put one where it starts.</p>
+  <ul class="tile-grid">
+    <li class="tile-grid__item">
+      <img src="/lp/seirun_v1/images/5ba97f5184b4c7908299c321db670b52cd119620502665d387cd5ccab90419f6.webp" alt="Seirun monitor in a bedroom" loading="lazy" width="171" height="171">
+      <span class="badge badge--dark">BEDROOM</span>
+    </li>
+    <li class="tile-grid__item">
+      <img src="/lp/seirun_v1/images/dc026c52345787c707cb198a91cae58fd46ee4c624c35f3976659b8602dc9e1c.webp" alt="Seirun monitor in a basement" loading="lazy" width="171" height="171">
+      <span class="badge badge--dark">BASEMENT</span>
+    </li>
+    <li class="tile-grid__item">
+      <img src="/lp/seirun_v1/images/b7f3d9a866304225df5aec43aadb2a4ec7efb4de0e1b2a4983436c73ffcfcacb.webp" alt="Seirun monitor in a grandchild's room" loading="lazy" width="171" height="171">
+      <span class="badge badge--dark">GRANDKIDS' ROOM</span>
+    </li>
+    <li class="tile-grid__item">
+      <img src="/lp/seirun_v1/images/d6797e171bc207c061c88c8150e29dcf0ca0d58e0ac5f4fb2d51d57752b3d3ba.webp" alt="Seirun monitor in a laundry room" loading="lazy" width="171" height="171">
+      <span class="badge badge--dark">LAUNDRY ROOM</span>
+    </li>
+  </ul>
+  <div class="cta">
+    <a class="cta__button cta__button--shadowed button-main" href="#">
+      <span>PROTECT MY HOME – 70% OFF</span>
+      <img class="cta__arrow" src="/lp/seirun_v1/images/74f1f3393f5f87e5d1edebed3225e19416be4b40d31fa019e73e2304de58369a.svg" alt="" loading="lazy" width="22" height="22">
+    </a>
+    <div class="cta__guarantee">
+      <img src="/lp/seirun_v1/images/1e57444f1721f7ca07efec37564f7d7ef38b5edc8a7ebc3332a8c2a1b1e61739.svg" alt="" loading="lazy" width="17" height="17">
+      <span>60-Day Money-Back Guarantee</span>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream faq" id="faq">
+  <div class="faq__list">
+    <h2 class="section__title">FREQUENTLY ASKED QUESTIONS</h2>
+    <details class="faq__item">
+      <summary><h3>Does it really detect mold?</h3><span class="faq__icon" aria-hidden="true"></span></summary>
+      <p>It warns you when the air is damp enough for mold to grow. The screen turns red: MOLD DETECTED. Open a window or run a fan, and you stop it before it spreads.</p>
+    </details>
+    <details class="faq__item">
+      <summary><h3>Do I need an app or WiFi?</h3><span class="faq__icon" aria-hidden="true"></span></summary>
+      <p>No. No app, no WiFi, no account. Switch it on and look at the color.</p>
+    </details>
+    <details class="faq__item">
+      <summary><h3>Where do I put it?</h3><span class="faq__icon" aria-hidden="true"></span></summary>
+      <p>In any room that gets damp: bathroom, bedroom on an outside wall, basement, laundry room. Stand it on a shelf or table.</p>
+    </details>
+    <details class="faq__item">
+      <summary><h3>Is it hard to set up?</h3><span class="faq__icon" aria-hidden="true"></span></summary>
+      <p>No. Take it out of the box, switch it on and stand it on a shelf. No app, no WiFi, no account.</p>
+    </details>
+    <details class="faq__item">
+      <summary><h3>Can it see mold inside my walls?</h3><span class="faq__icon" aria-hidden="true"></span></summary>
+      <p>It reads the damp air mold needs to grow. When a room gets damp enough for mold, the screen changes color, so you can air it out before mold spreads.</p>
+    </details>
+    <details class="faq__item">
+      <summary><h3>How many do I need?</h3><span class="faq__icon" aria-hidden="true"></span></summary>
+      <p>One per room you want to protect. Most families start with the bathroom and the bedroom.</p>
+    </details>
+    <details class="faq__item">
+      <summary><h3>What if I don't like it?</h3><span class="faq__icon" aria-hidden="true"></span></summary>
+      <p>You have 60 days. Send it back for a full refund. No questions asked.</p>
+    </details>
+  </div>
+</section>
+
+<section class="section offer">
+  <h2 class="section__title">PROTECT YOUR HOME <span class="accent">TONIGHT</span></h2>
+  <div class="offer__card">
+    <img class="offer__image" src="/lp/seirun_v1/images/ffe17bb717143e0a1d2c67d7f01f694cddfe5474ac0c1db0a413e64942dbd3f4.webp" alt="Seirun Mold Monitor" loading="lazy" width="318" height="318">
+    <div class="offer__details">
+      <div class="offer__name-row">
+        <span class="offer__name">SEIRUN MOLD DETECTOR</span>
+        <span class="badge badge--red badge--off">70% OFF</span>
+      </div>
+      <div class="offer__feature"><img src="/lp/seirun_v1/images/e1c714c79b7cff5f896f20f7f46b5e39f894c891568be270614cfc6355fe8c5b.svg" alt="" loading="lazy" width="22" height="22"><span>Turns red before mold takes hold</span></div>
+      <div class="offer__feature"><img src="/lp/seirun_v1/images/7d5fe3ecccca54f21c2d026ba0de472706dfe61e4712d3541e88c8e0314ed3a1.svg" alt="" loading="lazy" width="22" height="22"><span>Big clear screen</span></div>
+      <div class="offer__feature"><img src="/lp/seirun_v1/images/a87bf6facf230465a081b52f6e5afeb8fdc01c489d31c3f1f0bdc7d0c18c1a2a.svg" alt="" loading="lazy" width="22" height="22"><span>No app, no WiFi, no setup</span></div>
+      <div class="offer__feature"><img src="/lp/seirun_v1/images/7c150272018ab0bb35346b4fc0dfd4cf270e69ca0f70e8da72440b06ce149e26.svg" alt="" loading="lazy" width="22" height="22"><span>60-Day Money-Back Guarantee</span></div>
+      <div class="cta">
+        <a class="cta__button cta__button--shadowed button-main" href="#">
+          <span>PROTECT MY HOME – 70% OFF</span>
+          <img class="cta__arrow" src="/lp/seirun_v1/images/74f1f3393f5f87e5d1edebed3225e19416be4b40d31fa019e73e2304de58369a.svg" alt="" loading="lazy" width="22" height="22">
+        </a>
+      </div>
+      <p class="offer__note"></p><div style="text-align: center;">Discount applied automatically at checkout.</div><p></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <nav class="footer__links" aria-label="Footer">
+    <a href="#" class="button-main">Track order</a><span class="footer__separator">•</span><a href="#" class="button-main">Shipping</a><span class="footer__separator">•</span><a href="#" class="button-main">Returns</a><span class="footer__separator">•</span><a href="#" class="button-main">Privacy</a><span class="footer__separator">•</span><a href="#" class="button-main">Terms</a>
+  </nav>
+  <div class="footer__copyright">© 2026 Seirun</div>
+</footer>
+
+</body></html>
