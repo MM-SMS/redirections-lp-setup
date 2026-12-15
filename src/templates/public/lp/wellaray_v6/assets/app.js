@@ -309,14 +309,14 @@
     if (!host) { return; }
 
     var orders = [
-      { name: 'Fiona R.', town: 'Boise, ID', img: './assets/avatar-1.jpg' },
-      { name: 'Helen T.', town: 'Kansas City, MO', img: './assets/avatar-2.jpg' },
-      { name: 'Janet A.', town: 'Albuquerque, NM', img: './assets/avatar-3.jpg' },
-      { name: 'Dawn P.', town: 'Louisville, KY', img: './assets/avatar-4.jpg' },
-      { name: 'Marie L.', town: 'Tucson, AZ', img: './assets/avatar-5.jpg' },
-      { name: 'Yvonne B.', town: 'Madison, WI', img: './assets/avatar-6.jpg' },
-      { name: 'Claire D.', town: 'Richmond, VA', img: './assets/w22.jpg' },
-      { name: 'Bev N.', town: 'Tulsa, OK', img: './assets/w24.jpg' }
+      { name: 'Fiona R.', town: 'Boise, ID', img: '/lp/wellaray_v6/assets/avatar-1.jpg' },
+      { name: 'Helen T.', town: 'Kansas City, MO', img: '/lp/wellaray_v6/assets/avatar-2.jpg' },
+      { name: 'Janet A.', town: 'Albuquerque, NM', img: '/lp/wellaray_v6/assets/avatar-3.jpg' },
+      { name: 'Dawn P.', town: 'Louisville, KY', img: '/lp/wellaray_v6/assets/avatar-4.jpg' },
+      { name: 'Marie L.', town: 'Tucson, AZ', img: '/lp/wellaray_v6/assets/avatar-5.jpg' },
+      { name: 'Yvonne B.', town: 'Madison, WI', img: '/lp/wellaray_v6/assets/avatar-6.jpg' },
+      { name: 'Claire D.', town: 'Richmond, VA', img: '/lp/wellaray_v6/assets/w22.jpg' },
+      { name: 'Bev N.', town: 'Tulsa, OK', img: '/lp/wellaray_v6/assets/w24.jpg' }
     ];
 
     var alerts = [
