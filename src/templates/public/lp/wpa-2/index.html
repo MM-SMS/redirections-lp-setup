@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Every Friday, My Phone Buzzes. It's Not a Text. It's a Deposit. | Friday Payout</title>
+<meta name="description" content="A personal Friday Payout diary note on testing the Weekly Payout Algorithm for $37 with a 60-day money-back guarantee.">
+<style>
+:root{
+  --paper:#fdfaf6;--card:#ffffff;--cream:#f5efe6;--line:#e8dfd3;
+  --plum:#6d28d9;--plum-dk:#4c1d95;--plum-soft:#f3edff;--ink:#1f1926;--text:#362f3f;--muted:#786d85;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  --serif:Georgia,'Times New Roman',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;padding-bottom:76px}
+img{max-width:100%;display:block;height:auto}
+button{font-family:inherit}
+
+/* Substack / Personal Newsletter Author Bar (NO Sidebar!) */
+.sub-hdr{background:var(--card);border-bottom:1px solid var(--line);padding:14px 20px}
+.sub-hdr-in{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.pub-id{display:flex;align-items:center;gap:12px}
+.pub-id img{width:42px;height:42px;border-radius:10px;object-fit:cover;border:2px solid var(--plum-soft)}
+.pub-id b{display:block;font-size:17px;color:var(--ink);line-height:1.15}
+.pub-id span{font-size:12.5px;color:var(--muted)}
+.sub-pills{display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--muted)}
+.adv-pill{background:var(--cream);border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-weight:600;color:var(--muted)}
+
+/* Asymmetric 45/55 Personal Opening Split */
+.intro-wrap{max-width:960px;margin:0 auto;padding:34px 20px 26px}
+.intro-grid{display:grid;grid-template-columns:45fr 55fr;gap:30px;align-items:center}
+@media(max-width:780px){.intro-grid{grid-template-columns:1fr;gap:20px}}
+.intro-photo{border-radius:18px;overflow:hidden;box-shadow:0 16px 38px rgba(76,29,149,.12);border:1px solid var(--line)}
+.intro-photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.issue-tag{display:inline-block;background:var(--plum-soft);color:var(--plum-dk);font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.intro-copy h1{font-family:var(--serif);font-size:36px;line-height:1.18;color:var(--ink);margin-bottom:14px}
+.intro-copy .sub{font-size:18.5px;color:#574d63;margin-bottom:16px}
+.intro-copy .by{font-size:13.5px;color:var(--muted)}
+
+/* Centered Personal Letter Body */
+.letter{max-width:720px;margin:0 auto;padding:12px 20px 44px}
+.letter p{font-size:18.5px;margin-bottom:20px;color:var(--text)}
+.letter p.lead-note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--plum);border-radius:12px;padding:18px 20px;font-family:var(--serif);font-size:19.5px;color:var(--ink)}
+
+/* Vertical Dotted Friday Journal Timeline */
+.timeline{margin:30px 0 34px;padding-left:28px;border-left:2px dashed #c4b5fd;display:grid;gap:18px}
+.tl-item{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 6px 18px rgba(31,25,38,.04)}
+.tl-item::before{content:"";position:absolute;left:-36px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--plum);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--plum)}
+.tl-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.tl-day{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--plum)}
+.tl-amt{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--plum-dk)}
+.tl-item p{margin:0;font-size:16px;color:#52485f}
+
+/* Pinned Notebook "Why $37?" Card */
+.why-card{background:linear-gradient(135deg,#f8f5ff,#fff);border:1px solid #ddd6fe;border-radius:16px;padding:24px;margin:28px 0}
+.why-card h2{font-family:var(--serif);font-size:24px;color:var(--plum-dk);margin-bottom:10px}
+.why-card p{font-size:17px;margin-bottom:10px}
+.why-card p:last-child{margin-bottom:0}
+
+/* Interactive Weekly Budget Relief Selector */
+.relief-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:28px 0}
+.relief-box h3{font-family:var(--serif);font-size:21px;color:var(--ink);margin-bottom:6px}
+.relief-box p.rsub{font-size:14.5px;color:var(--muted);margin-bottom:16px}
+.r-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+@media(max-width:540px){.r-tabs{grid-template-columns:1fr}}
+.r-btn{padding:11px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;font-size:13.5px;cursor:pointer;transition:all .15s ease}
+.r-btn.active{background:var(--plum);color:#fff;border-color:var(--plum)}
+.r-out{background:var(--plum-soft);border-radius:10px;padding:14px 16px;font-size:15px;color:var(--ink)}
+.r-out b{color:var(--plum-dk)}
+
+/* Side-by-Side Kitchen Photo + Reader Notes */
+.notes-split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:30px 0;align-items:stretch}
+@media(max-width:700px){.notes-split{grid-template-columns:1fr}}
+.notes-split img{width:100%;height:100%;min-height:240px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.note-stack{display:grid;gap:12px}
+.note-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.note-card p{font-size:15px;margin-bottom:8px;color:var(--ink);line-height:1.5}
+.note-card span{font-size:12.5px;font-weight:700;color:var(--plum)}
+
+/* Warm Pill CTA Box */
+.cta-card{background:linear-gradient(135deg,#4c1d95,#6d28d9);color:#fff;border-radius:18px;padding:30px 24px;text-align:center;margin:32px 0;box-shadow:0 16px 36px rgba(76,29,149,.24)}
+.cta-card h2{font-family:var(--serif);font-size:27px;margin-bottom:8px;color:#fff}
+.cta-card p{font-size:16px;color:#e9d5ff;margin-bottom:20px}
+.cta{display:inline-block;width:100%;max-width:480px;padding:19px 18px;background:#fff;color:var(--plum-dk);text-decoration:none;font-size:16.5px;font-weight:900;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.cta:hover{background:#faf5ff}
+.cta-guar{font-size:13px;color:#e9d5ff;margin-top:12px}
+
+/* FAQ Accordion */
+.faq{margin:28px 0;display:grid;gap:10px}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{width:100%;background:none;border:0;padding:15px 18px;text-align:left;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.faq-a{display:none;padding:0 18px 15px;font-size:15px;color:#574d63}
+.faq-item.open .faq-a{display:block}
+
+/* Substack-style Reader Replies */
+.replies{margin-top:34px;border-top:1px solid var(--line);padding-top:22px}
+.replies h3{font-family:var(--serif);font-size:21px;color:var(--ink);margin-bottom:14px}
+.rep{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.rep b{font-size:14px;color:var(--ink)}
+.rep span{font-size:12px;color:var(--muted);margin-left:8px}
+.rep p{font-size:14.5px;margin:6px 0 0;color:var(--text)}
+
+.modal-open{background:none;border:0;padding:0;cursor:pointer;color:var(--plum);text-decoration:underline;text-decoration-style:dotted;font:inherit}
+.disc{font-size:12px;color:var(--muted);margin-top:28px;padding-top:16px;border-top:1px solid var(--line);line-height:1.65}
+
+.footer{max-width:720px;margin:0 auto;padding:20px;text-align:center;font-size:12.5px;color:var(--muted)}
+.footer-links{display:flex;justify-content:center;gap:16px;margin-top:8px;flex-wrap:wrap}
+
+.sticky-mob{display:none;position:fixed;left:0;right:0;bottom:0;background:rgba(253,250,246,.97);border-top:2px solid var(--plum);padding:10px 14px;z-index:200;text-align:center}
+.sticky-mob .cta{background:var(--plum);color:#fff;padding:13px 16px;font-size:14.5px;max-width:none}
+@media(max-width:760px){.sticky-mob{display:block}}
+
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(31,25,38,.78);z-index:9999;align-items:center;justify-content:center;padding:20px}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border-top:4px solid var(--plum);border-radius:14px;max-width:600px;width:100%;max-height:80vh;overflow-y:auto;padding:26px;position:relative}
+.modal h3{font-family:var(--serif);font-size:22px;color:var(--plum-dk);margin-bottom:12px}
+.modal p{font-size:15px;color:var(--text);margin-bottom:12px;line-height:1.6}
+.modal .close{position:absolute;top:12px;right:16px;font-size:28px;color:var(--muted);background:none;border:none;cursor:pointer;line-height:1}
+
+@media(max-width:600px){.intro-copy h1{font-size:28px}}
+</style>
+</head>
+<body>
+
+<header class="sub-hdr">
+  <div class="sub-hdr-in">
+    <div class="pub-id">
+      <img src="/lp/wpa-2/images/author.jpg" alt="Hannah Morales">
+      <div><b>FridayPayout</b><span>Real stories · Notes by Hannah Morales</span></div>
+    </div>
+    <div class="sub-pills">
+      <span class="adv-pill">Advertorial Diary</span>
+      <button type="button" class="modal-open" data-modal="about">About</button>
+      <button type="button" class="modal-open" data-modal="terms">Terms</button>
+    </div>
+  </div>
+</header>
+
+<section class="intro-wrap">
+  <div class="intro-grid">
+    <div class="intro-photo">
+      <img src="/lp/wpa-2/images/hero.jpg" alt="Woman smiling at her phone at the kitchen table with coffee on a bright Friday morning">
+    </div>
+    <div class="intro-copy">
+      <span class="issue-tag">Friday Dispatch · Issue #42</span>
+      <h1>Every Friday, My Phone Buzzes. It's Not a Text. It's a Deposit.</h1>
+      <p class="sub">The Weekly Payout Algorithm pays on a schedule. Not "someday." Every week.</p>
+      <div class="by">Written by <b>Hannah Morales</b> · 5 min read · <button type="button" class="modal-open" data-modal="study">See deposit examples →</button></div>
+    </div>
+  </div>
+</section>
+
+<main class="letter">
+  <p class="lead-note">I'm not going to pretend I'm rich. I drive a 2011 Honda. I shop at Aldi. I check my bank app more than I check my email.</p>
+
+  <p>Before I ever heard of the <b>Weekly Payout Algorithm</b>, Fridays used to feel like a math puzzle I was always losing. Groceries went up again, utilities crept higher, and every "side hustle" online seemed to expect three hours a night and a $500 course fee.</p>
+
+  <p>I didn't want a flashy promise. I just wanted breathing room on a predictable weekly schedule. So I tried the $37 Weekly Payout Algorithm — mostly because the 60-day money-back guarantee meant I could walk away if it felt like nonsense. Here is what my first three Fridays actually looked like (illustrative diary log):</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-top"><span class="tl-day">First Friday</span><span class="tl-amt">$94</span></div>
+      <p>Not life-changing — just enough to prove it wasn't fake and cover the Aldi run without reaching for a credit card.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-top"><span class="tl-day">Second Friday</span><span class="tl-amt">$267</span></div>
+      <p>The phone buzzed while I was pouring coffee. Same Friday morning window, no extra software, no chasing anyone down.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-top"><span class="tl-day">Third Friday</span><span class="tl-amt">$312</span></div>
+      <p>That was the morning I stopped feeling that tight knot in my chest when bills arrived. Not flashy — just steady relief.</p>
+    </div>
+  </div>
+
+  <div class="why-card">
+    <h2>Why $37?</h2>
+    <p>That was my first question, too. When you've seen internet marketers charge $997 for basic PDFs, $37 one-time sounds unusually small.</p>
+    <p>The creators keep it at <b>$37 one-time</b> with zero monthly subscription fees so everyday people — not just high-roller investors — can actually test it without risking rent money. And it carries a full <b>60-day money-back guarantee</b>.</p>
+  </div>
+
+  <section class="relief-box">
+    <h3>What Would One Steady Friday Alert Cover For You?</h3>
+    <p class="rsub">Tap a household goal to see an illustrative weekly cushion example (not a guarantee of income):</p>
+    <div class="r-tabs">
+      <button type="button" class="r-btn active" data-r="groc">Weekly Groceries</button>
+      <button type="button" class="r-btn" data-r="util">Utilities &amp; Gas</button>
+      <button type="button" class="r-btn" data-r="full">Full Breathing Room</button>
+    </div>
+    <div class="r-out" id="r-out"><b>Illustrative Groceries Cushion (~$94–$140/week):</b> Many readers start simply hoping to take weekly grocery pressure off their debit card.</div>
+  </section>
+
+  <div class="notes-split">
+    <img src="/lp/wpa-2/images/story.jpg" alt="Close-up of coffee mug, notebook, and smartphone on a warm sunlit kitchen table">
+    <div class="note-stack">
+      <div class="note-card">
+        <p>"I was drowning in credit card debt. Not anymore. This didn't solve everything. But it solved the panic."</p>
+        <span>— Sarah M., Arizona</span>
+      </div>
+      <div class="note-card">
+        <p>"I'm 61. I'm not a 'tech person.' If I can do this, literally anyone can."</p>
+        <span>— Robert J., Ohio</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="cta-card">
+    <h2>Ready To See How Friday Payouts Work?</h2>
+    <p>Get instant access to the Weekly Payout Algorithm for a single $37 one-time payment.</p>
+    <a id="checkout_cta" class="cta button-main" href="https://www.getwpa.com/jvz-aff-wpa37-en?aid=XXX">GET THE WEEKLY PAYOUT ALGORITHM — $37 →</a>
+    <div class="cta-guar">60-day money-back guarantee. If it doesn't pay, you don't pay.</div>
+  </section>
+
+  <div class="faq">
+    <div class="faq-item open">
+      <button type="button" class="faq-q"><span>Do I need to be "good with computers"?</span><span>+</span></button>
+      <div class="faq-a">No. Everything is explained step by step in plain English and works right from a regular phone or computer.</div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-q"><span>Is there a hidden monthly charge after the $37?</span><span>+</span></button>
+      <div class="faq-a">No. It is a single $37 one-time payment with no recurring billing.</div>
+    </div>
+    <div class="faq-item">
+      <button type="button" class="faq-q"><span>How does the 60-day guarantee work?</span><span>+</span></button>
+      <div class="faq-a">You have 60 full days to test the Weekly Payout Algorithm. If you aren't happy, you can request a full refund.</div>
+    </div>
+  </div>
+
+  <section class="replies">
+    <h3>Reader Replies</h3>
+    <div class="rep"><b>Angela P. · North Carolina</b><span>2 days ago</span><p>Every Friday. Like clockwork. My husband thought I was crazy until he saw the bank statement.</p></div>
+    <div class="rep"><b>David K. · Nevada</b><span>4 days ago</span><p>Week 1: $187. Week 2: $412. Week 3: $389. I'm not rich. But I'm not stressed anymore.</p></div>
+    <div class="rep"><b>Marcus T. · Illinois</b><span>5 days ago</span><p>$37. I spent more on lunch last week. Best decision I made all year.</p></div>
+  </section>
+
+  <div style="text-align:center;margin-top:26px">
+    <a class="cta button-main" style="background:var(--plum);color:#fff" href="https://www.getwpa.com/jvz-aff-wpa37-en?aid=XXX">GET THE WEEKLY PAYOUT ALGORITHM — $37 →</a>
+  </div>
+
+  <div class="disc">
+    <b>Disclaimer:</b> Results shown are illustrative and not a guarantee of income. Individual results may vary. This is an advertisement, not financial advice. Testimonials are illustrative; some promotional video testimonials on the destination offer page use AI-generated actors portraying real user feedback. <button type="button" class="modal-open" data-modal="terms">Terms →</button> · <button type="button" class="modal-open" data-modal="privacy">Privacy →</button>
+  </div>
+</main>
+
+<footer class="footer">
+  <div><b>FridayPayout</b> — © 2026. All rights reserved.</div>
+  <div class="footer-links">
+    <button type="button" class="modal-open" data-modal="about">About</button>
+    <button type="button" class="modal-open" data-modal="terms">Terms</button>
+    <button type="button" class="modal-open" data-modal="privacy">Privacy</button>
+    <button type="button" class="modal-open" data-modal="study">Deposit Examples</button>
+  </div>
+</footer>
+
+<div class="sticky-mob">
+  <a class="cta button-main" href="https://www.getwpa.com/jvz-aff-wpa37-en?aid=XXX">GET WEEKLY PAYOUT — $37 →</a>
+</div>
+
+<div class="modal-bg" id="modal-bg" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button type="button" class="close" aria-label="Close" onclick="closeModal()">&times;</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+const MODALS = {
+  about:{title:"About FridayPayout",body:"<p>FridayPayout shares first-person consumer notes and advertorial stories focused on practical household income tools.</p><p>This page is an advertisement. We may receive compensation for referrals.</p>"},
+  terms:{title:"Terms of Service",body:"<p>This site is for informational and promotional purposes only. We do not guarantee any income or results. All testimonials and diary figures are illustrative and do not represent typical results. Individual results vary.</p>"},
+  privacy:{title:"Privacy Policy",body:"<p>We respect your privacy and do not sell personal data. Cookies may be used for analytics and campaign measurement.</p>"},
+  study:{title:"Weekly Deposit Examples & Disclosures",body:"<p>Illustrative diary progression: First Friday: $94 · Second Friday: $267 · Third Friday: $312.</p><p><b>Important Disclosure:</b> Figures are strictly illustrative and are not a guarantee of earnings. Promotional video testimonials on the destination page may use AI-generated video actors based on real user feedback.</p>"}
+};
+function openModal(k){const m=MODALS[k];if(!m)return;document.getElementById('modal-body').innerHTML='<h3>'+m.title+'</h3>'+m.body;document.getElementById('modal-bg').classList.add('open');}
+function closeModal(){document.getElementById('modal-bg').classList.remove('open');}
+document.querySelectorAll('[data-modal]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();openModal(el.getAttribute('data-modal'));}));
+document.getElementById('modal-bg').addEventListener('click',e=>{if(e.target.id==='modal-bg')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.querySelectorAll('.faq-q').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+
+const RELIEF = {
+  groc:"<b>Illustrative Groceries Cushion (~$94–$140/week):</b> Many readers start simply hoping to take weekly grocery pressure off their debit card.",
+  util:"<b>Illustrative Utilities &amp; Gas Cushion (~$180–$267/week):</b> Enough breathing room to stay ahead of electric bills, fuel, and everyday household expenses.",
+  full:"<b>Illustrative Full Relief (~$312+/week):</b> Comparable to the Third Friday diary note — steady weekly cushion without chasing complicated side gigs. Illustrative only."
+};
+document.querySelectorAll('.r-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.r-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('r-out').innerHTML = RELIEF[btn.getAttribute('data-r')];
+}));
+</script>
+</body>
+</html>
