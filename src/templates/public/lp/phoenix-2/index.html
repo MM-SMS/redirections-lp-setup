@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/lp/phoenix-2/favicon.svg" type="image/svg+xml" sizes="any">
 <title>Still Working 40 Hours for a Paycheck That Never Stretches? | MoneyWeekly</title>
 <meta name="description" content="Discover the 7-second smartphone trick thousands of everyday Americans are using instead of $997 courses or second jobs.">
 <style>
@@ -426,6 +427,8 @@ document.querySelectorAll('.opts').forEach(g=>g.querySelectorAll('button').forEa
   else if(host.indexOf('evemount')!==-1) key='evemount';
   var b=BR[key]; if(!b) return;
   document.body.setAttribute('data-brand', key);
+  var icon=document.querySelector('link[rel="icon"]');
+  if(icon) icon.setAttribute('href', '/lp/'+(location.pathname.split('/')[2]||'')+'/favicon-'+key+'.svg');
   var hasContact=(typeof MODALS!=='undefined' && !!MODALS.contact);
   document.querySelectorAll('[data-bh-logo]').forEach(function(el){
     el.innerHTML=LOGOS[key]+'<span class="bh-word" data-bh-word>'+b.word+'</span>';

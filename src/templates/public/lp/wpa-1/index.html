@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/lp/wpa-1/favicon.svg" type="image/svg+xml" sizes="any">
 <title>7 Seats Left. Then This Page Disappears. | Weekly Payout</title>
 <meta name="description" content="Final seat availability notice for the Weekly Payout Algorithm — $37 one-time access with 60-day money-back guarantee.">
 <style>
@@ -356,6 +357,8 @@ setInterval(tick, 1000);
   else if(host.indexOf('evemount')!==-1) key='evemount';
   var b=BR[key]; if(!b) return;
   document.body.setAttribute('data-brand', key);
+  var icon=document.querySelector('link[rel="icon"]');
+  if(icon) icon.setAttribute('href', '/lp/'+(location.pathname.split('/')[2]||'')+'/favicon-'+key+'.svg');
   var hasContact=(typeof MODALS!=='undefined' && !!MODALS.contact);
   document.querySelectorAll('[data-bh-logo]').forEach(function(el){
     el.innerHTML=LOGOS[key]+'<span class="bh-word" data-bh-word>'+b.word+'</span>';

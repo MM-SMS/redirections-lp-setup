@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/lp/smart-income-2/favicon.svg" type="image/svg+xml" sizes="any">
 <title>5 Things I Wish I Knew Before Trying the '30-Second WiFi Trick' | The Profit Journal</title>
 <meta name="description" content="A 14-day editorial field essay testing the Smart Income System 30-second WiFi routine on an older smartphone.">
 <style>
@@ -371,6 +372,8 @@ window.addEventListener('scroll',()=>{const h=document.documentElement;document.
   else if(host.indexOf('evemount')!==-1) key='evemount';
   var b=BR[key]; if(!b) return;
   document.body.setAttribute('data-brand', key);
+  var icon=document.querySelector('link[rel="icon"]');
+  if(icon) icon.setAttribute('href', '/lp/'+(location.pathname.split('/')[2]||'')+'/favicon-'+key+'.svg');
   var hasContact=(typeof MODALS!=='undefined' && !!MODALS.contact);
   document.querySelectorAll('[data-bh-logo]').forEach(function(el){
     el.innerHTML=LOGOS[key]+'<span class="bh-word" data-bh-word>'+b.word+'</span>';
