@@ -115,20 +115,66 @@ button{font-family:inherit}
   .opening h1{font-size:30px}
   .opening .standfirst{font-size:18px}
 }
+
+
+/* Brand chrome — Wellypay / Tedflows / Evemount */
+.bh,.bf{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.bh{position:sticky;top:0;z-index:500}
+.bh-bar{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
+.bh-logo{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;font-size:16px}
+.bh-logo svg{display:block;flex-shrink:0}
+.bh-nav{display:flex;align-items:center;gap:2px;margin:0 auto}
+.bh button,.bf button{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-decoration:none}
+.bh-nav button{padding:7px 10px;font-size:13.5px;font-weight:600;opacity:.92}
+.bh-cta{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+.bf-ridge{display:none;width:100%;height:72px}
+.bf-inner{max-width:1180px;margin:0 auto;padding:36px 20px 28px}
+.bf-top{display:grid;grid-template-columns:1.05fr 1.95fr;gap:32px}
+.bf-tag{margin:12px 0 8px;font-size:18px;font-weight:700;line-height:1.3}
+.bf-line{font-size:13.5px;line-height:1.5;opacity:.84}
+.bf-cta{display:inline-flex;margin-top:14px;padding:10px 14px;font-size:13.5px;font-weight:700;text-decoration:none}
+.bf-cols{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.bf-h{font-size:12px;font-weight:700;margin-bottom:8px;opacity:.7;letter-spacing:.04em;text-transform:uppercase}
+.bf-cols button{display:block;width:100%;text-align:left;padding:4px 0;font-size:13.5px;opacity:.9}
+.bf-disc{margin-top:22px;padding:14px 16px;border-radius:14px;font-size:12.5px;line-height:1.55}
+.bf-imprint{margin-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;line-height:1.5;opacity:.8}
+.bf-legal{display:flex;gap:12px;flex-wrap:wrap}
+.bf-wordmark{display:none}
+@media(max-width:900px){.bh-nav{display:none}.bf-top,.bf-cols{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.bf-cols{grid-template-columns:1fr}}
+
+body[data-brand="wellypay"] .bh{background:rgba(14,13,34,.94);color:#ecebff;border-bottom:1px solid rgba(255,255,255,.06);backdrop-filter:blur(10px)}
+body[data-brand="wellypay"] .bh-cta,body[data-brand="wellypay"] .bf-cta{background:#0b8048;color:#fff;border-radius:8px}
+body[data-brand="wellypay"] .bf{background:#08071a;color:#f1f0fb}
+body[data-brand="wellypay"] .bf-disc{background:#141232}
+body[data-brand="wellypay"] .bf-cta{background:#f1f0fb;color:#0e0d22}
+
+body[data-brand="tedflows"] .bh{background:#f6f5fa;color:#0f0e17}
+body[data-brand="tedflows"] .bh-nav{background:#fff;border-radius:999px;padding:5px;box-shadow:0 8px 24px rgba(15,14,23,.05)}
+body[data-brand="tedflows"] .bh-nav button{border-radius:999px}
+body[data-brand="tedflows"] .bh-cta,body[data-brand="tedflows"] .bf-cta{background:#cf3f0a;color:#fff;border-radius:999px}
+body[data-brand="tedflows"] .bf{background:#f6f5fa;color:#0f0e17;position:relative;overflow:hidden;border-top:1px solid #e4e1ef}
+body[data-brand="tedflows"] .bf-wordmark{display:block;position:absolute;right:4%;bottom:-18px;font-size:120px;font-weight:800;letter-spacing:-.06em;color:rgba(207,63,10,.08);pointer-events:none}
+body[data-brand="tedflows"] .bf-inner{position:relative}
+body[data-brand="tedflows"] .bf-disc{background:#fff;border:1px solid #e4e1ef}
+
+body[data-brand="evemount"] .bh{background:#f4eee3;color:#1b2a21;border-bottom:1px solid #e4d8c6}
+body[data-brand="evemount"] .bh-word i,body[data-brand="evemount"] .bf .bh-word i{font-style:italic;font-weight:650}
+body[data-brand="evemount"] .bh-cta,body[data-brand="evemount"] .bf-cta{background:#1f4a36;color:#fff;border-radius:12px}
+body[data-brand="evemount"] .bf{background:#15291f;color:#f4eee3}
+body[data-brand="evemount"] .bf-ridge{display:block}
+body[data-brand="evemount"] .bf-disc{background:rgba(255,255,255,.06)}
+body[data-brand="evemount"] .bf-cta{background:#f4eee3;color:#1f4a36}
 </style>
 </head>
-<body>
+<body data-brand="tedflows">
 <div id="progress"></div>
 
-<header class="nameplate">
-  <div class="np-in">
-    <div class="np-top">
-      <span>Profit Journal — Stories that pay</span>
-      <span>Advertorial Essay</span>
-      <span><button type="button" class="modal-open" data-modal="about">About</button> · <button type="button" class="modal-open" data-modal="terms">Terms</button></span>
-    </div>
-    <div class="np-title">The Profit <span>Journal</span></div>
-    <div class="np-sub">Personal Finance · Consumer Field Notes · Vol. XII</div>
+<header class="bh" id="brand-header">
+  <div class="bh-bar">
+    <span class="bh-logo" data-bh-logo><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#cf3f0a"></rect><path d="M13.2 6.5v15.2c0 2.4 1.4 3.8 3.7 3.8h2.6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7.2 14.2c3.2-.2 6.4-1 9.6-2.4 2.3-1 4.6-2.3 7-3.9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"></path></svg><span class="bh-word" data-bh-word>tedflows</span></span>
+    <nav class="bh-nav" aria-label="Brand" data-bh-navwrap><button type="button" class="modal-open" data-modal="about" data-bh-nav>Start here</button><button type="button" class="modal-open" data-modal="study" data-bh-nav>Tools</button><button type="button" class="modal-open" data-modal="terms" data-bh-nav>Learn</button><button type="button" class="modal-open" data-modal="privacy" data-bh-nav>Shop</button><button type="button" class="modal-open" data-modal="about" data-bh-nav>Help</button></nav>
+    <a class="bh-cta button-main" data-bh-cta href="https://smart-income-system.com/report?test=1&aid=XXX">Take the quiz</a>
   </div>
 </header>
 
@@ -262,12 +308,23 @@ button{font-family:inherit}
   </div>
 </article>
 
-<footer class="footer">
-  <div><b>ProfitJournal</b> — © 2026. All rights reserved.</div>
-  <div class="footer-links">
-    <button type="button" class="modal-open" data-modal="about">About</button>
-    <button type="button" class="modal-open" data-modal="terms">Terms</button>
-    <button type="button" class="modal-open" data-modal="privacy">Privacy</button>
+<footer class="bf" id="brand-footer">
+  <svg class="bf-ridge" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><circle cx="1080" cy="104" r="54" fill="#d49a3a" opacity=".9"></circle><path d="M0 160V96l90-28 70 18 120-52 90 36 80-18 110 44 96-30 84 22 130-60 92 40 74-16 120 46 92-24 102 30 90-14V160z" fill="#e6bfa4"></path><path d="M0 160v-38l120-30 80 20 140-40 110 34 96-14 124 30 110-34 100 24 120-36 106 30 90-12 114 28 110-20 20-4V160z" fill="#9db5a0"></path><path d="M0 160v-18l140-22 110 14 150-28 120 22 130-12 140 18 120-20 120 14 150-22 120 18 140-10V160z" fill="#1f4a36"></path></svg>
+  <div class="bf-wordmark" aria-hidden="true">moves</div>
+  <div class="bf-inner">
+    <div class="bf-top">
+      <div>
+        <span class="bh-logo" data-bh-logo><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#cf3f0a"></rect><path d="M13.2 6.5v15.2c0 2.4 1.4 3.8 3.7 3.8h2.6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7.2 14.2c3.2-.2 6.4-1 9.6-2.4 2.3-1 4.6-2.3 7-3.9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"></path></svg><span class="bh-word" data-bh-word>tedflows</span></span>
+        <p class="bf-tag" id="bf-tag">Shift one belief. Make one move.</p>
+        <p class="bf-line" id="bf-contact">Questions, corrections or a move that did not work for you: hello@tedflows.com · +1 (209) 292-4010</p>
+        <a class="bf-cta button-main" data-bh-cta href="https://smart-income-system.com/report?test=1&aid=XXX">Start the 7-Day Reset</a>
+      </div>
+      <div class="bf-cols" data-bf-cols>
+        <div><p class="bf-h">Start here</p><button type="button" class="modal-open" data-modal="about">About</button><button type="button" class="modal-open" data-modal="study">Study</button></div><div><p class="bf-h">Tools</p><button type="button" class="modal-open" data-modal="study">Study summary</button></div><div><p class="bf-h">Learn</p><button type="button" class="modal-open" data-modal="terms">Terms</button></div><div><p class="bf-h">Shop</p><button type="button" class="modal-open" data-modal="privacy">Privacy</button></div><div><p class="bf-h">Help</p><button type="button" class="modal-open" data-modal="about">About</button><button type="button" class="modal-open" data-modal="privacy">Privacy</button><button type="button" class="modal-open" data-modal="terms">Terms</button></div>
+      </div>
+    </div>
+    <div class="bf-disc"><p>Materials are for educational purposes only and are not financial advice. Results are not typical and not guaranteed.</p><p id="bf-note">Tedflows is an independent educational site. This page is an advertisement.</p></div>
+    <div class="bf-imprint"><p id="bf-copy">© 2026 Yetiflow LLC. Tedflows is run by Yetiflow LLC, a Montana limited liability company. Principal &amp; mailing address: 1520 S 14th St W, Missoula, MT 59801, US.</p><div class="bf-legal"><button type="button" class="modal-open" data-modal="privacy">Privacy</button><button type="button" class="modal-open" data-modal="terms">Terms</button></div></div>
   </div>
 </footer>
 
@@ -296,6 +353,60 @@ document.getElementById('modal-bg').addEventListener('click',e=>{if(e.target.id=
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 document.querySelectorAll('.faq-q').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
 window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=((h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))*100)+'%';},{passive:true});
+(function(){
+  var LOGOS={
+    wellypay:'<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2c2a8a"></rect><path d="M7 10l4.5 12L16 13l4.5 9L25 10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="7" cy="10" r="2.2" fill="#fff"></circle><circle cx="16" cy="13" r="2.2" fill="#fff"></circle><circle cx="25" cy="10" r="2.8" fill="#3ddc84"></circle></svg>',
+    tedflows:'<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#cf3f0a"></rect><path d="M13.2 6.5v15.2c0 2.4 1.4 3.8 3.7 3.8h2.6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7.2 14.2c3.2-.2 6.4-1 9.6-2.4 2.3-1 4.6-2.3 7-3.9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"></path></svg>',
+    evemount:'<svg viewBox="0 0 40 32" width="34" height="28" aria-hidden="true"><path d="M11 17a9 9 0 0 1 18 0z" fill="#d49a3a"></path><path d="M1.5 29L13 12.5l5.5 7 5-6.5L38.5 29z" fill="#1f4a36"></path><path d="M13 12.5l3 3.9-2.2-.8-1.6 1.6-1.3-2.3z" fill="#f4eee3"></path><path d="M21 28.6c3.2-.9 4.8-2 2.6-3.1s-3.6-1.9-.6-3.6" fill="none" stroke="#e6bfa4" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1.6 2"></path></svg>'
+  };
+  var BR={
+    wellypay:{word:'wellypay',cta:'Start free course',footCta:'Start the free 7-day course',nav:[['Start here','about'],['Tools','study'],['Learn','terms'],['Shop','privacy']],cols:[['Start here',[['About','about'],['Study','study'],['Advertorial note','about']]],['Tools',[['Study summary','study']]],['Learn',[['Terms','terms']]],['Shop',[['Privacy','privacy']]],['Help',[['About','about'],['Privacy','privacy'],['Terms','terms']]]],tag:'AI side income, minus the hype.',contact:'Questions, corrections or a workflow that didn’t work for you: hello@wellypay.com · +1 (209) 279-9610',note:'Wellypay is an independent educational site. This page is an advertisement.',copy:'© 2026 Pellydor LLC. Wellypay is run by Pellydor LLC, a Montana limited liability company. Principal & mailing address: 1001 S Main St Ste 500, Kalispell, MT 59901-1498, US.'},
+    tedflows:{word:'tedflows',cta:'Take the quiz',footCta:'Start the 7-Day Reset',nav:[['Start here','about'],['Tools','study'],['Learn','terms'],['Shop','privacy'],['Help','about']],cols:[['Start here',[['About','about'],['Study','study']]],['Tools',[['Study summary','study']]],['Learn',[['Terms','terms']]],['Shop',[['Privacy','privacy']]],['Help',[['About','about'],['Privacy','privacy'],['Terms','terms']]]],tag:'Shift one belief. Make one move.',contact:'Questions, corrections or a move that did not work for you: hello@tedflows.com · +1 (209) 292-4010',note:'Tedflows is an independent educational site. This page is an advertisement.',copy:'© 2026 Yetiflow LLC. Tedflows is run by Yetiflow LLC, a Montana limited liability company. Principal & mailing address: 1520 S 14th St W, Missoula, MT 59801, US.'},
+    evemount:{word:'eve<i>mount</i>',cta:'Find your gap',footCta:'Find your gap',nav:[['Earn','about'],['Save','study'],['Protect','terms'],['Plan','privacy'],['Tools','study']],cols:[['Earn',[['About','about'],['Study','study']]],['Save',[['Study','study']]],['Protect',[['Terms','terms'],['Privacy','privacy']]],['Plan',[['About','about']]],['Evemount',[['About','about'],['Privacy','privacy'],['Terms','terms']]]],tag:'A steadier climb after 50.',contact:'Questions or corrections: hello@evemount.com · +1 (210) 291-9168',note:'Evemount is an independent educational site. This page is an advertisement.',copy:'© 2026 highmounter LLC. Principal & mailing address: 117 S Lexington St Ste 100, Harrisonville, MO 64701-2443, US.'}
+  };
+  var host=(location.hostname||'').replace(/^www\./,'');
+  var key=document.body.getAttribute('data-brand')||'wellypay';
+  if(host.indexOf('wellypay')!==-1) key='wellypay';
+  else if(host.indexOf('tedflows')!==-1) key='tedflows';
+  else if(host.indexOf('evemount')!==-1) key='evemount';
+  var b=BR[key]; if(!b) return;
+  document.body.setAttribute('data-brand', key);
+  var hasContact=(typeof MODALS!=='undefined' && !!MODALS.contact);
+  document.querySelectorAll('[data-bh-logo]').forEach(function(el){
+    el.innerHTML=LOGOS[key]+'<span class="bh-word" data-bh-word>'+b.word+'</span>';
+  });
+  document.querySelectorAll('[data-bh-navwrap]').forEach(function(nav){
+    nav.innerHTML=b.nav.map(function(item){
+      return '<button type="button" class="modal-open" data-modal="'+item[1]+'" data-bh-nav>'+item[0]+'</button>';
+    }).join('');
+  });
+  document.querySelectorAll('.bh-cta[data-bh-cta]').forEach(function(el){el.textContent=b.cta;});
+  document.querySelectorAll('.bf-cta[data-bh-cta]').forEach(function(el){el.textContent=b.footCta;});
+  var cols=document.querySelector('[data-bf-cols]');
+  if(cols){
+    cols.innerHTML=b.cols.map(function(col){
+      var links=col[1].slice();
+      if(col[0]==='Help' && hasContact) links.push(['Contact','contact']);
+      return '<div><p class="bf-h">'+col[0]+'</p>'+links.map(function(item){
+        return '<button type="button" class="modal-open" data-modal="'+item[1]+'">'+item[0]+'</button>';
+      }).join('')+'</div>';
+    }).join('');
+  }
+  var mark=document.querySelector('.bf-wordmark');
+  if(mark) mark.textContent=key==='tedflows'?'moves':'';
+  var tag=document.getElementById('bf-tag'); if(tag) tag.textContent=b.tag;
+  var c=document.getElementById('bf-contact'); if(c) c.textContent=b.contact;
+  var n=document.getElementById('bf-note'); if(n) n.textContent=b.note;
+  var cp=document.getElementById('bf-copy'); if(cp) cp.textContent=b.copy;
+  document.querySelectorAll('[data-modal]').forEach(function(el){
+    if(el.getAttribute('data-bh-bound')) return;
+    el.setAttribute('data-bh-bound','1');
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      if(typeof openModal==='function') openModal(el.getAttribute('data-modal'));
+    });
+  });
+})();
 </script>
 </body>
 </html>
